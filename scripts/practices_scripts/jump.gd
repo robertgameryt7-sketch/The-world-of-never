@@ -51,7 +51,6 @@ func _update_timers(dt: float, on_floor: bool, action_name: String) -> void:
 	if Input.is_action_just_pressed(action_name):
 		hold_time = 0.0
 		is_holding_jump = true
-
 # Si es que la variable is_holding_jump es true y el jugador sigue presionando la tecla de salto.
 # Aumentamos el valor del hold_time con delta poniendo como limite la variable max_hold_time
 	if is_holding_jump and Input.is_action_pressed(action_name):

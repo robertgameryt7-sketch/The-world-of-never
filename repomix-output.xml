@@ -1,0 +1,1542 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+addons/
+  godot_super-wakatime/
+    api_key_prompt.tscn
+    counter.tscn
+    godot_super-wakatime.gd
+    godot_super-wakatime.gd.uid
+    LICENSE
+    plugin.cfg
+    README.md
+    utils.gd
+    utils.gd.uid
+scenes/
+  entities/
+    player_scenes/
+      player_main_scene.tscn
+  interface/
+    main_interface.tscn
+  levels/
+    level.tscn
+scripts/
+  keypressed_logic/
+    keys_pressed_logic/
+      keypress_movement_x.gd
+      keypress_movement_x.gd.uid
+      keypress_movement_y.gd
+      keypress_movement_y.gd.uid
+    keypress_logic.gd
+    keypress_logic.gd.uid
+  main_scripts_scenes/
+    main_interface.gd
+    main_interface.gd.uid
+  player_scripts/
+    children_player_scripts/
+      move_logic_player_scripts/
+        horizontal_movement_player.gd
+        horizontal_movement_player.gd.uid
+        vertical_movement_player.gd
+        vertical_movement_player.gd.uid
+    main_player_script.gd
+    main_player_script.gd.uid
+  practices_scripts/
+    jump.gd
+    jump.gd.uid
+  UI/
+    main_interface/
+      buttons_scripts/
+        main_interface_start_button.gd
+        main_interface_start_button.gd.uid
+  menu-container.gd
+  menu-container.gd.uid
+.editorconfig
+.gitattributes
+.gitignore
+icon.svg
+icon.svg.import
+project.godot
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="addons/godot_super-wakatime/api_key_prompt.tscn">
+[gd_scene load_steps=3 format=3 uid="uid://bv3rxl15k7bj6"]
+
+[sub_resource type="Theme" id="Theme_qedjm"]
+
+[sub_resource type="Theme" id="Theme_1xn0x"]
+
+[node name="ApiKeyPrompt" type="PopupPanel"]
+title = "API key configuration"
+initial_position = 1
+size = Vector2i(350, 100)
+visible = true
+content_scale_aspect = 4
+content_scale_stretch = 1
+theme = SubResource("Theme_qedjm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_1xn0x")
+
+[node name="HBoxContainerTop" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainerTop"]
+custom_minimum_size = Vector2(200, 25)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+placeholder_text = "Provide Your Wakatime API Key"
+expand_to_text_length = true
+secret = true
+
+[node name="ShowButton" type="Button" parent="VBoxContainer/HBoxContainerTop"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+text = "Show"
+
+[node name="HBoxContainerBottom" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="SubmitButton" type="Button" parent="VBoxContainer/HBoxContainerBottom"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Submit"
+</file>
+
+<file path="addons/godot_super-wakatime/counter.tscn">
+[gd_scene format=3 uid="uid://c4t47uj61wtu5"]
+
+[node name="Counter" type="Panel"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "00 hrs 00 mins"
+horizontal_alignment = 1
+vertical_alignment = 1
+</file>
+
+<file path="addons/godot_super-wakatime/godot_super-wakatime.gd">
+@tool
+extends EditorPlugin
+
+
+#------------------------------- SETUP -------------------------------
+# Utilities
+var Utils = preload("res://addons/godot_super-wakatime/utils.gd").new()
+
+# Paths, Urls
+const PLUGIN_PATH: String = "res://addons/godot_super-wakatime"
+const ZIP_PATH: String = "%s/wakatime.zip" % PLUGIN_PATH
+
+# Bump when possible, don't pick latest because of the hell senario of pulling
+# a broken latest build and not being able to fix things due to godot's long
+# review times
+const WAKATIME_URL_FMT: String = \
+	"https://github.com/wakatime/wakatime-cli/releases/download/v2.26.0/{wakatime_build}.zip"
+
+# Names for menu
+const API_MENU_ITEM: String = "Wakatime API key"
+const CONFIG_MENU_ITEM: String = "Wakatime Config File"
+
+# Directories to grab wakatime from
+var wakatime_dir = null
+var wakatime_cli = null
+
+var ApiKeyPrompt: PackedScene = preload("res://addons/godot_super-wakatime/api_key_prompt.tscn")
+var Counter: PackedScene = preload("res://addons/godot_super-wakatime/counter.tscn")
+
+# Set platform
+var system_platform: String = Utils.set_platform()[0]
+var system_architecture: String = Utils.set_platform()[1]
+
+var debug: bool = false
+
+# parity with kate-wakatime
+const LOG_INTERVAL: int = 120000
+
+var key_get_tries: int = 0
+var counter_instance: Node
+var current_time: String = "0 hrs, 0mins"
+
+
+# #------------------------------- DIRECT PLUGIN FUNCTIONS -------------------------------
+func _ready() -> void:
+	setup_plugin()
+	set_process(true)
+	
+func _exit_tree() -> void:
+	_disable_plugin()
+	set_process(false)
+	
+	
+class DataSnapshot:
+	var file_path: String
+	var line_no: int 
+	var cursor_pos: int 
+	var lines: int 
+
+
+func get_coding_data(file: Script = null) ->  DataSnapshot:
+	var snapshot = DataSnapshot.new()
+	if not file:
+		file = get_editor_interface().get_script_editor().get_current_script()
+
+	if not file:
+		return null
+
+	snapshot.file_path = ProjectSettings.globalize_path(file.resource_path)
+
+	var code_edit: CodeEdit = get_editor_interface().get_script_editor().get_current_editor().get_base_editor()
+	if code_edit is not CodeEdit:
+		return null
+	snapshot.line_no = code_edit.get_caret_line()
+	snapshot.cursor_pos = code_edit.get_caret_column()
+	snapshot.lines = code_edit.get_line_count()
+
+	return snapshot
+
+func get_building_data(mouse_event: InputEventMouse, file_path: String = "") -> DataSnapshot:
+	"""Generate"""
+	var snapshot = DataSnapshot.new()
+	if file_path == "":
+		if EditorInterface.get_edited_scene_root() == null:
+			return null
+		var file = EditorInterface.get_edited_scene_root().scene_file_path
+
+		if not file:
+			return null
+
+		snapshot.file_path = ProjectSettings.globalize_path(file)
+	else:
+		snapshot.file_path = file_path
+
+	snapshot.line_no = int(roundf(mouse_event.position.x))
+	snapshot.cursor_pos = int(roundf(mouse_event.position.y))
+
+	# no line numbers in a screen lol
+	snapshot.lines = 0
+	return snapshot
+
+	
+var last_tick_frame: int = 0
+var last_mouse_event: InputEventMouse
+var moved_on_edit: bool = false
+func _input(event: InputEvent) -> void:
+	"""Handle all input events"""
+
+	if Time.get_ticks_msec() - last_tick_frame > LOG_INTERVAL:
+
+		if tab_open == "Script":
+			if event is InputEventKey:
+				var key_event = event as InputEventKey
+				if (key_event.keycode == KEY_UP   || key_event.keycode == KEY_DOWN 
+				 || key_event.keycode == KEY_LEFT || key_event.keycode == KEY_RIGHT 
+				 || key_event.keycode == KEY_ALT  || key_event.keycode == KEY_SHIFT):
+					return
+  
+				var snapshot = get_coding_data()
+
+				if snapshot == null:
+					return
+
+				send_heartbeat(snapshot.file_path, "coding",  snapshot.line_no, snapshot.cursor_pos, snapshot.lines, false)
+
+				last_tick_frame = Time.get_ticks_msec()
+
+		elif tab_open == "2D" || tab_open == "3D":
+			if event is InputEventMouseButton: # we dont really care if people are typing in node editor
+				var snapshot = get_building_data(event)
+
+				if snapshot == null:
+					return
+
+				send_heartbeat(snapshot.file_path, "building",  snapshot.line_no, snapshot.cursor_pos, snapshot.lines, false)
+
+				last_tick_frame = Time.get_ticks_msec()
+ 
+	# store the mouse data for scene saved
+	if tab_open == "2D" || tab_open == "3D":
+		if event is InputEventMouse:
+			last_mouse_event = event
+			moved_on_edit = true
+   
+
+# 2D, 3D, Script, Game, or AssetLib
+var tab_open: String = "2D"
+func _main_screen_changed(tab_name: String):
+	"""Update the curent tab so we can know where our input events are going to"""
+	tab_open = tab_name
+
+
+# no cooldown for writes
+func _scene_saved(file_path: String):
+	"""Handle heartbeats to be sent on scene save"""
+	if last_mouse_event == null:
+		return
+
+	if !moved_on_edit:
+		return
+
+	moved_on_edit = false
+
+	var snapshot = get_building_data(last_mouse_event)
+
+	if snapshot == null:
+		return
+
+	send_heartbeat(snapshot.file_path, "building",  snapshot.line_no, snapshot.cursor_pos, snapshot.lines, true)
+ 
+func _resource_saved(resource: Resource):
+	"""Handle heartbeats to be sent on file save"""
+	if not resource is GDScript:
+		return
+
+	var snapshot = get_coding_data(resource)
+ 
+	if snapshot == null:
+		return
+
+	send_heartbeat(snapshot.file_path, "coding",  snapshot.line_no, snapshot.cursor_pos, snapshot.lines, true)
+
+
+func setup_plugin() -> void:
+	"""Setup Wakatime plugin, download dependencies if needed, initialize menu"""
+	Utils.plugin_print("Setting up %s" % get_user_agent())
+	check_dependencies()
+
+	main_screen_changed.connect(_main_screen_changed)
+	scene_saved.connect(_scene_saved)
+	resource_saved.connect(_resource_saved)
+	 
+	# Grab API key if needed
+	var api_key = get_api_key()
+	if api_key == null:
+		request_api_key()
+	await get_tree().process_frame
+	
+	# Add menu buttons
+	add_tool_menu_item(API_MENU_ITEM, request_api_key)
+	add_tool_menu_item(CONFIG_MENU_ITEM, open_config)
+	
+	counter_instance = Counter.instantiate()
+	add_control_to_bottom_panel(counter_instance, current_time)
+
+func _disable_plugin() -> void:
+	"""Cleanup after disabling plugin"""
+	# Remove items from menu
+	remove_tool_menu_item(API_MENU_ITEM)
+	remove_tool_menu_item(CONFIG_MENU_ITEM)
+	
+	remove_control_from_bottom_panel(counter_instance)
+	
+
+func send_heartbeat(filepath: String, catagory: String, line_num: int, cursor_pos: int, lines: int, is_write: bool) -> void:
+	"""Send Wakatimde heartbeat for the specified file"""
+
+	if not Utils.wakatime_cli_exists(get_waka_cli()):
+		print("Wakatime not installed!")
+		return
+
+	# Check Wakatime API key
+	var api_key = get_api_key()
+	if api_key == null:
+		Utils.plugin_print("Failed to get Wakatime API key. Are you sure it's correct?")
+		if (key_get_tries < 3):
+			request_api_key()
+			key_get_tries += 1
+		else:
+			Utils.plugin_print("If this keep occuring, please create a file: ~/.wakatime.cfg\n
+				initialize it with:\n[settings]\napi_key={your_key}")
+		return
+		
+	# Append all informations as Wakatime CLI arguments
+	var cmd: Array[Variant] = ["--entity", filepath, "--key", api_key]
+	if is_write:
+		cmd.append("--write")
+	cmd.append_array(["--alternate-project", ProjectSettings.get("application/config/name")])
+	cmd.append_array(["--time", str(Time.get_unix_time_from_system())])
+	cmd.append_array(["--lineno", str(line_num)])
+	cmd.append_array(["--cursorpos", str(cursor_pos)])
+	cmd.append_array(["--lines-in-file", str(lines)])
+	cmd.append_array(["--plugin", get_user_agent()])
+	
+	cmd.append_array(["--category", catagory])
+
+	# Send heartbeat using Wakatime CLI
+	var cmd_callable = Callable(self, "_handle_heartbeat").bind(cmd)
+
+	WorkerThreadPool.add_task(cmd_callable)
+	
+func _find_code_edit_recursive(node: Node) -> CodeEdit:
+	"""Find recursively code editor in a node"""
+	# If node is already a code editor, return it
+	if node is CodeEdit:
+		return node
+
+	# Try to find it in every child of a given node		
+	for child in node.get_children():
+		var editor = _find_code_edit_recursive(child)
+		if editor:
+			return editor
+	return null
+
+func _handle_heartbeat(cmd_arguments) -> void:
+	"""Handle sending the heartbeat"""
+	# Get Wakatime CLI and try to send a heartbeat
+	if wakatime_cli == null:
+		wakatime_cli = Utils.get_waka_cli()
+		
+	var output: Array[Variant] = []
+	var exit_code: int = OS.execute(wakatime_cli, cmd_arguments, output, true)
+	
+	call_deferred("update_today_time", wakatime_cli)
+		
+	# Inform about success or errors if user is in debug
+	if debug:
+		if exit_code == -1:
+			Utils.plugin_print("Failed to send heartbeat: %s" % output)
+		else:
+			Utils.plugin_print("Heartbeat sent: %s" % output)
+			
+func update_today_time(cli_location) -> void:
+	"""Update today's time in menu"""
+	var output: Array[Variant] = []
+
+	# I would use --plugin "godot/4.6.2 Godot_Super-Wakatime/2.0.1" but it doesn't seem to do anything with --today
+	# Get today's time from Wakatime CLI
+	var exit_code: int = OS.execute(cli_location, ["--today"], output, true)
+	
+	# Convert it and combine different categories into
+	if exit_code == 0:
+		current_time = output[0]
+	else:
+		current_time = "Wakatime"
+	#print(current_time)
+	call_deferred("_update_panel_label", current_time, output[0])
+	
+func _update_panel_label(label: String, content: String):
+	"""Update bottom panel name that shows time"""
+	# If counter exists and it has a label, update both the label and panel's name
+	if counter_instance and counter_instance.get_node("HBoxContainer/Label"):
+		counter_instance.get_node("HBoxContainer/Label").text = content
+		# Workaround to rename panel
+		remove_control_from_bottom_panel(counter_instance)
+		add_control_to_bottom_panel(counter_instance, label)
+		
+
+#------------------------------- FILE FUNCTIONS -------------------------------
+func open_config() -> void:
+	"""Open wakatime config file"""
+	OS.shell_open(Utils.config_filepath(system_platform, PLUGIN_PATH))
+	
+func get_waka_dir() -> String:
+	"""Search for and return wakatime directory"""
+	if wakatime_dir == null:
+		wakatime_dir = "%s/.wakatime" % Utils.home_directory(system_platform, PLUGIN_PATH)
+	return wakatime_dir
+	
+func get_waka_cli() -> String:
+	"""Get wakatime_cli file"""
+	if wakatime_cli == null:
+		var build = Utils.get_waka_build(system_platform, system_architecture)
+		var ext: String = ".exe" if system_platform == "windows" else ''
+		wakatime_cli = "%s/%s%s" % [get_waka_dir(), build, ext]
+	return wakatime_cli
+	
+func check_dependencies() -> void:
+	"""Make sure all dependencies exist"""
+	if !Utils.wakatime_cli_exists(get_waka_cli()):
+		download_wakatime()
+	
+func download_wakatime() -> void:
+	"""Download wakatime cli"""
+	Utils.plugin_print("Downloading Wakatime CLI...")
+	var url: String = WAKATIME_URL_FMT.format({"wakatime_build": 
+			Utils.get_waka_build(system_platform, system_architecture)})
+	
+	# Try downloading wakatime
+	var http = HTTPRequest.new()
+	http.download_file = ZIP_PATH
+	http.connect("request_completed", Callable(self, "_wakatime_download_completed"))
+	add_child(http)
+	
+	# Handle errors
+	var status = http.request(url)
+	if status != OK:
+		Utils.plugin_print_err("Failed to start downloading Wakatime [Error: %s]" % status)
+		_disable_plugin()
+	
+func _wakatime_download_completed(result, status, headers, body) -> void:
+	"""Finish downloading wakatime, handle errors"""
+	if result != HTTPRequest.RESULT_SUCCESS:
+		Utils.plugin_print_err("Error while downloading Wakatime CLI")
+		_disable_plugin()
+		return
+	
+	Utils.plugin_print("Wakatime CLI has been installed succesfully! Located at %s" % ZIP_PATH)
+	extract_files(ZIP_PATH, get_waka_dir())
+	
+func extract_files(source: String, destination: String) -> void:
+	"""Extract downloaded Wakatime zip"""
+
+	# https://docs.godotengine.org/en/stable/classes/class_zipreader.html
+	var reader = ZIPReader.new()
+	reader.open(source)
+
+	var root_dir = DirAccess.open(destination)
+
+	Utils.plugin_print("Extracting Wakatime...")
+
+	var files = reader.get_files()
+	for file_path in files:
+		if file_path.ends_with("/"):
+			root_dir.make_dir_recursive(file_path)
+			continue
+
+		root_dir.make_dir_recursive(root_dir.get_current_dir().path_join(file_path).get_base_dir())
+		var file = FileAccess.open(root_dir.get_current_dir().path_join(file_path), FileAccess.WRITE)
+		var buffer = reader.read_file(file_path)
+		file.store_buffer(buffer)
+
+
+	if system_platform == "linux" or system_platform == "darwin":
+		OS.execute("chmod", ["+x", get_waka_cli()], [], true)
+
+	# Results
+	if Utils.wakatime_cli_exists(get_waka_cli()):
+		Utils.plugin_print("Wakatime CLI installed (path: %s)" % get_waka_cli())
+	else:
+		Utils.plugin_print_err("Installation of Wakatime failed")
+		_disable_plugin()
+		
+	# Remove leftover files
+	clean_files()
+	
+func clean_files():
+	"""Delete files that aren't needed anymore"""
+	if Utils.wakatime_zip_exists(ZIP_PATH):
+		delete_file(ZIP_PATH)
+		
+func delete_file(path: String) -> void:
+	"""Delete file at specified path"""
+	var dir: DirAccess = DirAccess.open("res://")
+	var status: int = dir.remove(path)
+	if status != OK:
+		Utils.plugin_print_err("Failed to clean unnecesary file at %s" % path)
+	else:
+		Utils.plugin_print("Clean unncecesary file at %s" % path)
+
+#------------------------------- API KEY FUNCTIONS -------------------------------
+
+func get_api_key():
+	"""Get wakatime api key"""
+	var result = []
+	# Handle errors while getting the key
+	var err = OS.execute(get_waka_cli(), ["--config-read", "api_key"], result)
+	if err == -1:
+		return null
+		
+	# Trim API key from whitespaces and return it
+	var key = result[0].strip_edges()
+	if key.is_empty():
+		return null
+	return key
+	
+func request_api_key() -> void:
+	"""Request Wakatime API key from the user"""
+	# Prepare prompt
+	var prompt = ApiKeyPrompt.instantiate()
+	_set_api_key(prompt, get_api_key())
+	_register_api_key_signals(prompt)
+	
+	# Show prompt and hide it on request
+	add_child(prompt)
+	prompt.popup_centered()
+	await prompt.popup_hide
+	prompt.queue_free()
+	
+func _set_api_key(prompt: PopupPanel, api_key) -> void:
+	"""Set API key from prompt"""
+	# Safeguard against empty key
+	if api_key == null:
+		api_key = ''
+		
+	# Set correct text, to show API key
+	var edit_field: Node = prompt.get_node("VBoxContainer/HBoxContainerTop/LineEdit")
+	edit_field.text = api_key
+	
+func _register_api_key_signals(prompt: PopupPanel) -> void:
+	"""Connect all signals related to API key popup"""
+	# Get all Nodes
+	var show_button: Node = prompt.get_node("VBoxContainer/HBoxContainerTop/ShowButton")
+	var save_button: Node = prompt.get_node("VBoxContainer/HBoxContainerBottom/SubmitButton")
+	
+	# Connect them to press events
+	show_button.connect("pressed", Callable(self, "_on_toggle_key_text").bind(prompt))
+	save_button.connect("pressed", Callable(self, "_on_save_key").bind(prompt))
+	prompt.connect("popup_hide", Callable(self, "_on_popup_hide").bind(prompt))
+	
+func _on_popup_hide(prompt: PopupPanel):
+	"""Close the popup window when user wants to hide it"""
+	prompt.queue_free()
+	
+func _on_toggle_key_text(prompt: PopupPanel) -> void:
+	"""Handle hiding and showing API key"""
+	# Get nodes
+	var show_button: Node = prompt.get_node("VBoxContainer/HBoxContainerTop/ShowButton")
+	var edit_field: Node = prompt.get_node("VBoxContainer/HBoxContainerTop/LineEdit")
+	
+	# Set the correct text and hide field if needed
+	edit_field.secret = not edit_field.secret
+	show_button.text = "Show" if edit_field.secret else "Hide"
+	
+func _on_save_key(prompt: PopupPanel) -> void:
+	"""Handle entering API key"""
+	# Get text field node and api key that's entered
+	var edit_field: Node = prompt.get_node("VBoxContainer/HBoxContainerTop/LineEdit")
+	var api_key  = edit_field.text.strip_edges()
+	
+	# Try to set api key for wakatime and handle errors
+	var err: int = OS.execute(get_waka_cli(), ["--config-write", "api_key=%s" % api_key])
+	if err == -1:
+		Utils.plugin_print("Failed to save API key")
+	prompt.visible = false
+	
+#------------------------------- PLUGIN INFORMATIONS -------------------------------
+	
+func get_user_agent() -> String:
+	"""Get user agent identifier"""
+	var os_name = OS.get_name().to_lower()
+	return "godot/%s %s/%s" % [
+		get_engine_version(), 
+		_get_plugin_name(),
+		_get_plugin_version()
+	]
+	 
+func _get_plugin_name() -> String:
+	"""Get name of the plugin"""
+	return "Godot_Super-Wakatime"
+	
+func _get_plugin_version() -> String:
+	"""Get version of the plugin"""
+	if get_plugin_version() == "":
+		return "unknown"
+
+	return get_plugin_version()
+	
+func get_engine_version() -> String:
+	"""Get verison of currently used engine"""
+	return "%s.%s.%s" % [Engine.get_version_info()["major"], Engine.get_version_info()["minor"], 
+		Engine.get_version_info()["patch"]]
+</file>
+
+<file path="addons/godot_super-wakatime/godot_super-wakatime.gd.uid">
+uid://cvox0hdbntt3o
+</file>
+
+<file path="addons/godot_super-wakatime/LICENSE">
+MIT License
+
+Copyright (c) 2024 Bartosz Budnik (BudzioT)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</file>
+
+<file path="addons/godot_super-wakatime/plugin.cfg">
+[plugin]
+
+name="Godot Super-Wakatime"
+description="Wakatime plugin for Godot, which provides many information to track your time in the best way possible. Made for Hack Club, to allow teenagers to spend time building games and earn rewards"
+author="Bartosz Budnik + Fox Ellison-Taylor"
+version="2.1.0"
+script="godot_super-wakatime.gd"
+</file>
+
+<file path="addons/godot_super-wakatime/README.md">
+<a id="readme-top"></a>
+
+<!-- SHIELDS -->
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
+
+<!-- HEADER -->
+<br />
+<div align="center">
+	<a href="https://github.com/BudzioT/Godot_Super-Wakatime">
+		<img src="https://cloud-bo1ln2br1-hack-club-bot.vercel.app/0godotwaka22.png"  alt="Godot Wakatime"/>
+	</a>
+	<h3 align="center"> Godot Super Wakatime </h3>
+	<p align="center">
+		Tool to measure time spent in loved by many people game engine - Godot
+		<br />
+		Officially approved to use in events created by Hack Club
+		<br />
+		<br />
+		<a href="https://godotengine.org/asset-library/asset/3484">Get from Asset Lib</a>
+		·
+		<a href="https://youtu.be/rqAc-YdVXyM">View Demo</a>
+		·
+		<a href="https://github.com/BudzioT/Godot_Super-Wakatime/issues/new">Report Bug / Request Feature</a>
+	</p>
+</div>
+
+<!-- CONTENTS -->
+<details>
+	<summary>Table of Contents</summary>
+	<ol>
+		<li>
+			<a href="#about">About The Project</a>
+			<ul>
+				<li><a href="#built-with">Built Using</a></li>
+			</ul>
+		</li>
+		<li>
+			<a href="#getting-started">Getting Started</a>
+			<ul>
+				<li><a href="#installation">Installation</a></li>
+			</ul>
+		</li>
+		<li><a href="#usage">Usage</a></li>
+		<li><a href="#license">License</a></li>
+	</ol>
+</details>
+
+
+<!-- ABOUT -->
+## About The Project
+<br />
+
+[![Product Screenshot][product-screenshot]](https://waka.hackclub.com)
+
+This tool can successfully measure time spent building your games or apps in Godot.
+<br />
+Here's why:
+* It differentiates between switching a scene and script
+* It counts key presses as coding and mouse clicks as building scene
+* Changing scene structure results in a heartbeat sent
+* It correctly detects OS, machine name, language, editor, files
+* It can detect your cursor line and position
+* Time is split between: Building, Coding, Testing
+* In the future it will also detect testing your projects
+
+It works on both Linux and Windows, it wasn't tested on macOS yet
+<br />
+You can also see your time spent in the editor itself:
+[![Time in editor][time-screenshot]]
+
+<p align="right">(<a href="#readme-top">top</a>)</p>
+
+
+### Built Using
+I used the Ouch! CLI tool for decompression of files <br />
+This project was built using one simple, yet powerful language.<br />
+It required a lot of workarounds, but it was a pleasure to use it
+* [![GDScript][Godot]][Godot-url]
+* [![Ouch!][Ouch-shield]][Ouch-url]
+
+<p align="right">(<a href="#readme-top">top</a>)</p>
+
+<!-- GETTING STARTED -->
+## Getting Started
+How to install and use this software? It's easy!
+
+### Installation
+You can either download it from asset lib (will provide a link, once it gets accepted)
+<br />Or you can manually install it, here's how to do it!
+1. Clone the repository
+	```sh
+	git clone https://github.com/BudzioT/Godot_Super-Wakatime.git
+	```
+2. Go into your project
+3. Insert the entire `./addons` folder into your project `res://` directory
+
+<p align="right">(<a href="#readme-top">top</a>)</p>
+
+<!-- USAGE -->
+## Usage
+Don't know how to use this plugin? Here are the steps:
+1. Turn on the plugin in your plugins. In your `Project -> Project Settings -> Plugins -> `Click the `Enable` checkbox near this plugin
+2. If prompted for API key, provide it from Wakatime website
+3. if there is an issue with it, please manually create `~/.wakatime.cfg` file with these contents:
+    ```sh
+    [settings]
+    api_key=xxxx
+    ```
+    Where xxxx is your api key
+<br /><br />
+If you are coming from Hack Club use this:
+    ```sh
+    [settings]
+    api_url = https://hackatime.hackclub.com/api/hackatime/v1
+    api_key=xxxx
+    ```
+4. Wakatime CLI should have been installed automatically along with Ouch! Decompression library
+5. Work on your project! You should see your results on either Wakatime or Hackatime!
+6. You can also see your time at the bottom panel
+
+<p align="right">(<a href="#readme-top">top</a>)</p>
+
+<!-- LICENSE -->
+## License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+<!-- URLS -->
+[contributors-shield]: https://img.shields.io/github/contributors/budziot/Godot_Super-Wakatime?style=for-the-badge
+[contributors-url]: https://github.com/BudzioT/Godot_Super-Wakatime/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/budziot/Godot_Super-Wakatime?style=for-the-badge
+[forks-url]: https://github.com/BudzioT/Godot_Super-Wakatime/forks
+[stars-shield]: https://img.shields.io/github/stars/budziot/Godot_Super-Wakatime?style=for-the-badge
+[stars-url]: https://github.com/BudzioT/Godot_Super-Wakatime/stargazers
+[issues-shield]: https://img.shields.io/github/issues/budziot/Godot_Super-Wakatime?style=for-the-badge
+[issues-url]: https://github.com/BudzioT/Godot_Super-Wakatime/issues
+[license-shield]: https://img.shields.io/github/license/budziot/Godot_Super-Wakatime?style=for-the-badge
+[license-url]: https://github.com/BudzioT/Godot_Super-Wakatime/blob/master/addons/godot_super-wakatime/LICENSE
+[product-screenshot]: https://cloud-j4wibbzz7-hack-club-bot.vercel.app/0image.png
+[product-logo]: https://cloud-j4wibbzz7-hack-club-bot.vercel.app/2godotwaka2.png
+[Godot]: https://img.shields.io/badge/Godot%20Engine-478CBF?logo=godotengine&logoColor=fff&style=flat
+[Godot-url]: https://godotengine.org/
+[Ouch-shield]: https://img.shields.io/badge/Ouch!-tool-blue?label=Ouch!
+[Ouch-url]: https://github.com/ouch-org/ouch
+[time-screenshot]: https://cloud-l88kldf50-hack-club-bot.vercel.app/0image.png
+</file>
+
+<file path="addons/godot_super-wakatime/utils.gd">
+func plugin_print(msg) -> void:
+	"""Print message from plugin"""
+	print("[Godot_Super-Wakatime]: %s" % msg)
+	
+func plugin_print_err(err) -> void:
+	"""Inform about error from plugin"""
+	push_error("[Godot_Super-Wakatime]: %s" % err)
+
+func set_platform():
+	"""Set currently used platform"""
+	var platform: String = "linux"
+	var architecture: String = "arm64"
+
+	if OS.has_feature("windows") or OS.has_feature("uwp"):
+		platform = "windows"
+	elif OS.has_feature("linux"):
+		platform = "linux"
+	elif OS.has_feature("macos"):
+		platform = "darwin"
+	elif OS.has_feature("android"):
+		platform = "android"
+	elif OS.has_feature("ios"):
+		platform = "ios"
+	
+	if OS.has_feature("x86_64"):
+		architecture = "amd64"
+	elif OS.has_feature("x86_32"):
+		architecture = "amd32"
+	elif OS.has_feature("arm64"):
+		architecture = "arm64"
+	elif OS.has_feature("arm32"):
+		architecture = "arm32"
+
+	return [platform, architecture]
+
+func get_waka_build(platform: String, architecture: String) -> String:
+	"""Return wakatime build for current OS"""
+	return "wakatime-cli-%s-%s" % [platform, architecture]
+
+func get_ouch_build(system_platform: String) -> String:
+	"""Get build for ouch (compression and decompression tool)"""
+	var platform: String = "linux-musl"
+	if system_platform == "windows":
+		platform = "pc-windows-msvc"
+	elif system_platform == "darwin":
+		platform = "apple-darwin"
+
+	return "ouch-%s-%s" % ["x86_64", platform]
+	
+func home_directory(platform: String, plugin_path: String) -> String:
+	"""Get home directory from """
+	var home = null
+	for env in ["WAKATIME_HOME", "USERPROFILE", "HOME"]:
+		home = OS.get_environment(env)
+		if home:
+			if platform == "windows":
+				home = home.replace("\\", '/')
+			return home
+	return plugin_path
+	
+func config_filepath(platform: String, plugin_path: String) -> String:
+	"""Get path to wakatime configuration file"""
+	return "%s/.wakatime.cfg" % home_directory(platform, plugin_path)
+	
+func wakatime_cli_exists(wakatime_cli) -> bool:
+	"""Return if wakatime cli tool exists already"""
+	return FileAccess.file_exists(wakatime_cli)
+	
+func wakatime_zip_exists(wakatime_zip: String) -> bool:
+	"Check if wakatime zip file exists"
+	return FileAccess.file_exists(wakatime_zip)
+</file>
+
+<file path="addons/godot_super-wakatime/utils.gd.uid">
+uid://cg2vp0pl0l1bs
+</file>
+
+<file path="scenes/entities/player_scenes/player_main_scene.tscn">
+[gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
+
+[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
+[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd" id="2_mlqre"]
+[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd" id="3_h5mn7"]
+[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
+[ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
+[ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
+radius = 5.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=944561524]
+script = ExtResource("1_ka7yl")
+
+[node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
+
+[node name="MoveLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+unique_name_in_owner = true
+
+[node name="HorizontalMovement" type="Node" parent="PlayerScripts/MoveLogicScript" unique_id=2029184208]
+unique_name_in_owner = true
+script = ExtResource("2_mlqre")
+
+[node name="VerticalMovement" type="Node" parent="PlayerScripts/MoveLogicScript" unique_id=1729002378]
+unique_name_in_owner = true
+script = ExtResource("3_h5mn7")
+
+[node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
+unique_name_in_owner = true
+script = ExtResource("3_qtxwu")
+
+[node name="KeypressMovementX" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=2135928006]
+unique_name_in_owner = true
+script = ExtResource("4_0ylln")
+
+[node name="KeypressMovementY" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=217450159]
+unique_name_in_owner = true
+script = ExtResource("6_fqb0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1353426088]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_a83kv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]
+</file>
+
+<file path="scenes/interface/main_interface.tscn">
+[gd_scene format=3 uid="uid://cwfwbbs58kcbp"]
+
+[ext_resource type="Script" uid="uid://cobv8bdphsbut" path="res://scripts/main_scripts_scenes/main_interface.gd" id="1_2kjsi"]
+[ext_resource type="Script" uid="uid://bs6v61dy6rmdm" path="res://scripts/UI/main_interface/buttons_scripts/main_interface_start_button.gd" id="1_abdt3"]
+
+[node name="MainInterface" type="Control" unique_id=389136812]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2kjsi")
+
+[node name="background" type="ColorRect" parent="." unique_id=339974093]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=274687892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2068956578]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=133903845]
+layout_mode = 2
+size_flags_stretch_ratio = 2.0
+theme_override_font_sizes/font_size = 45
+text = "The kingdom of never"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1564417776]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 15
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=617813755]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start"
+script = ExtResource("1_abdt3")
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1726520058]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit"
+</file>
+
+<file path="scenes/levels/level.tscn">
+[gd_scene format=3 uid="uid://v8hehu5dbhfs"]
+
+[ext_resource type="PackedScene" uid="uid://b6q25yv5kn2sc" path="res://scenes/entities/player_scenes/player_main_scene.tscn" id="1_377w7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
+size = Vector2(79, 20)
+
+[node name="Level" type="Node2D" unique_id=606838711]
+position = Vector2(0, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099496423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=365548041]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_ftxyw")
+
+[node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
+position = Vector2(0, -4)
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd">
+extends Node
+
+signal send_movement_x_address(direction: float)
+
+#var movement_keys = {
+	#"move_left": {
+		#"function": perform_movement_value_on_the_x_axis
+	#} ,
+	#"move_right": {
+		#"function": perform_movement_value_on_the_x_axis
+	#}
+#}
+
+#func checked_of_key_pressed(key_pressed: StringName) -> void:
+	#for possible_key in movement_keys:
+		#if possible_key == key_pressed:
+			#movement_keys[possible_key]["function"].call()
+
+func perform_movement_value_on_the_x_axis() -> void:
+	print("Acaba de llegar el mensaje de respuesta de tecla en el eje x")
+	var new_movement_direction: float = Input.get_axis("move_left", "move_right")
+	send_movement_x_address.emit(new_movement_direction)
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd.uid">
+uid://ct76voloeuer5
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd">
+extends Node
+
+signal jump_key_was_pressed(is_true: bool)
+
+
+var movement_keys = {
+	"move_up": {
+		"function": perform_movement_value_on_the_y_axis
+	}
+}
+
+func perform_movement_value_on_the_y_axis() -> void:
+	print("Acaba de llegar el mensaje de respuesta de tecla en el eje x")
+	var keep_pressed: bool =  true if Input.is_action_just_pressed("move_up") else Input.is_action_just_released("move_up")
+	if keep_pressed == true:
+		jump_key_was_pressed.emit(true)
+	else:
+		jump_key_was_pressed.emit(false)
+
+func the_jump_key_is_still_being_pressed() -> bool:
+	var keep_pressing: bool = Input.is_action_pressed("move_up")
+	return keep_pressing
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd.uid">
+uid://crydcw8fwxx2o
+</file>
+
+<file path="scripts/keypressed_logic/keypress_logic.gd">
+extends Node
+
+signal send_key_pressed
+
+@onready var key_press_movement_x: Node = %KeypressMovementX
+@onready var key_press_movement_y: Node = %KeypressMovementY
+
+var actions: Dictionary = {
+	&"move_left":  {
+		&"method": key_press_movement_x.perform_movement_value_on_the_x_axis
+		},
+	&"right": {
+		&"method": key_press_movement_x.perform_movement_value_on_the_x_axis
+		},
+
+	&"jump": {
+		&"method": key_press_movement_y.perform_movement_value_on_the_y_axis 
+		} 
+	}
+
+func _input(event: InputEvent) -> void:
+	for keys_group: StringName in actions:
+		if event.is_action_pressed(keys_group):
+			actions[keys_group][&"method"].call()
+</file>
+
+<file path="scripts/keypressed_logic/keypress_logic.gd.uid">
+uid://budv6oxx4yk8n
+</file>
+
+<file path="scripts/main_scripts_scenes/main_interface.gd">
+extends Control
+
+
+
+@onready var start_button: Button = %StartButton
+
+func ready() -> void:
+	start_button.button_down.connect(start_video_level)
+
+func start_video_level() -> void:
+	pass
+</file>
+
+<file path="scripts/main_scripts_scenes/main_interface.gd.uid">
+uid://cobv8bdphsbut
+</file>
+
+<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd">
+extends Node
+
+@warning_ignore("unused_signal")
+signal emit_new_movement(new_movement: Vector2)
+signal emit_new_direction(new_direction: bool)
+
+@onready var keypress_movement_logic: Node = %KeypressMovementLogic
+
+@export var speed: int = 50
+
+
+func _ready() -> void:
+	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
+
+
+func calculate_new_player_move(movement_direction: float) -> void:
+	if movement_direction != 0.0:
+		var new_direction = Vector2(movement_direction, 0)
+		check_direction(movement_direction)
+		var new_movement = new_direction.x * speed
+		emit_new_movement.emit(new_movement)
+
+func check_direction(movement_direction: float) -> void:
+	if movement_direction == 1:
+		emit_new_direction.emit(true)
+	elif movement_direction == -1:
+		emit_new_direction.emit(false)
+</file>
+
+<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd.uid">
+uid://c7mbpmcfjycmm
+</file>
+
+<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd">
+extends Node
+
+@onready var keypress_movement_logic: Node = %KeypressMovementLogic
+
+@export var air_max_time: float = 1.0
+
+var is_jumping: bool = false
+var entity_time_on_air: float = 0.0
+
+func ready() -> void:
+	keypress_movement_logic.jump_key_was_pressed.connect(func(value) -> void: is_jumping = value)
+</file>
+
+<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd.uid">
+uid://bmy2b7qrcr5ro
+</file>
+
+<file path="scripts/player_scripts/main_player_script.gd">
+extends CharacterBody2D
+
+@onready var move_logic_script: Node2D = %MoveLogicScript
+
+func ready() -> void:
+	move_logic_script.emit_new_movement.connect(func(new_movement) -> void: position.x = new_movement)
+	
+
+func _physics_process(_delta: float) -> void:
+	move_and_slide()
+</file>
+
+<file path="scripts/player_scripts/main_player_script.gd.uid">
+uid://cx5pk624joqno
+</file>
+
+<file path="scripts/practices_scripts/jump.gd">
+class_name JumpLogic
+extends Node
+
+@export var jump_impulse: float = -480.0
+@export var max_hold_time: float = 0.22
+@export var jump_cut_multiplier: float = 0.45
+@export var gravity: float = 1200.0
+@export var fall_gravity_multiplier: float = 1.5 # Total de la gravedad si se aplica 1800 
+@export var cut_gravity_multiplier: float = 2.0 # 2400 aún mas pesada la gravedad
+
+# Variable que guarda la cantidad total de segundo en la cual el jugador estuvo en el aire
+var hold_time: float = 0.0
+
+# Tiempo en el cual el jugador mantuvo presionada la tecla de salto
+var air_time: float = 0.0
+
+# Variable la cual examina
+var is_holding_jump: bool = false
+
+var is_variable_jumping: bool = false
+
+func step_jump(body: CharacterBody2D, action_name: String = "jump") -> float:
+	# Obtenemos el delta de físicas actual desde este Node sin depender de recibirlo
+	var dt: float = get_physics_process_delta_time()
+	# Obtenemos el metodo is_on_floor proviniente del characterBody2D
+	var on_floor: bool = body.is_on_floor()
+
+	# Llamamos a la función update_timers
+	_update_timers(dt, on_floor, action_name)
+	_handle_jump_start(body, on_floor, action_name)
+	_handle_jump_release(body, action_name)
+	_apply_gravity(body, on_floor, dt)
+
+	return body.velocity.y
+# Esta función se encarga de actualizar los tiempos de salto en el aire del jugador para utilizarlo en una respectiva logica en otra parte del código:
+# TIEMPOS QUE GUARDA Y MANIPULA (VARIABLES_DE_TIEMPO):
+# air_time: El tiempo total en el cual el jugador estuvo en el aire al presionar la tecla de espacio.
+# hold_time: Tiempo total pero el cual el jugador mantuvo presionada la tecla de espacio hasta el límite
+# Modifica la variable "is_variable_jumping"
+# Modifica la variable "is_holding_jump"
+
+func _update_timers(dt: float, on_floor: bool, action_name: String) -> void:
+	# Si es que el jugador no se encuentra en el aire, reiniciamos el temporizador y volvemos falso a la variable is_variable_jumping
+	if on_floor:
+		air_time = 0.0
+		is_variable_jumping = false
+	# Si el jugador si se encuentra en el aire iniciamos el temporizador aumentadole el valor de delta cada frame
+	else:
+		air_time += dt
+	# Si es que el jugador acaba de presionar la tecla de salto, reiniciamos el temporizador y volvemos true a la variable "is_holding_jump"
+	if Input.is_action_just_pressed(action_name):
+		hold_time = 0.0
+		is_holding_jump = true
+
+# Si es que la variable is_holding_jump es true y el jugador sigue presionando la tecla de salto.
+# Aumentamos el valor del hold_time con delta poniendo como limite la variable max_hold_time
+	if is_holding_jump and Input.is_action_pressed(action_name):
+		# Limitamos hold_time a max_hold_time para no pasar el tope de pulsación
+		hold_time = min(hold_time + dt, max_hold_time)
+# Si es que el jugador acaba soltando la tecla de Jump entonces cambiamos el valor de la variable is_holding_jump a false y así mismo la variable que examina el tiempo en el aire "hold_time".
+	if Input.is_action_just_released(action_name):
+		is_holding_jump = false
+		hold_time = 0.0
+
+func _handle_jump_start(body: CharacterBody2D, on_floor: bool, action_name: String) -> void:
+	# Cláusula de guarda: solo iniciamos salto si tocamos el suelo y se acaba de pulsar
+	if not on_floor or not Input.is_action_just_pressed(action_name):
+		return
+	# Si pasamos a estas lineas de código significa que el jugador se encuentre en el piso acaba de presionar la tecla de "jump en ese mismo frame"
+	body.velocity.y = jump_impulse
+	is_variable_jumping = true
+
+func _handle_jump_release(body: CharacterBody2D, action_name: String) -> void:
+	# Si es que el jugador deja de presionar la tecla de Jump, cortamos la velocidad y verificando si es que la variable "is_variable_jumping" es igual a true y  la velocidad del cuerpo en el eje y es un número negativo (lo cual significa todo esto en conjunto que el jugador se encuentra en el aire) para entonces aplicar una gravedad mucha mas fuerte contra el piso
+	if  Input.is_action_just_released(action_name):
+		if is_variable_jumping and body.velocity.y < 0.0:
+			body.velocity.y *= jump_cut_multiplier
+		is_variable_jumping = false
+
+func _apply_gravity(body: CharacterBody2D, on_floor: bool, dt: float) -> void:
+	# Si es que estamos en el suelo y nuestra velocidad en y es mayor a 0 (lo cual en conjunto significa que el jugador no esta en el aire). Realizamos un return.
+	
+	if on_floor and body.velocity.y >= 0.0:
+		return
+
+	var current_gravity: float = gravity
+
+# Si la posición del jugador en el eje y es mayor a 8
+	if body.velocity.y > 0.0:
+		# Cayendo: más gravedad para un aterrizaje firme estilo Mario
+		current_gravity *= fall_gravity_multiplier
+	elif not is_holding_jump and is_variable_jumping:
+		# Soltó el botón mientras subía: frena con gravedad extra
+		current_gravity *= cut_gravity_multiplier
+	# La velocidad en el eje y del cuerpo siempre va a a estar empujada para abajo cada frame
+	body.velocity.y += current_gravity * dt
+</file>
+
+<file path="scripts/practices_scripts/jump.gd.uid">
+uid://4tjkhekb72mu
+</file>
+
+<file path="scripts/UI/main_interface/buttons_scripts/main_interface_start_button.gd">
+extends Button
+</file>
+
+<file path="scripts/UI/main_interface/buttons_scripts/main_interface_start_button.gd.uid">
+uid://bs6v61dy6rmdm
+</file>
+
+<file path="scripts/menu-container.gd">
+extends Container
+</file>
+
+<file path="scripts/menu-container.gd.uid">
+uid://cqg3x1nsl7eex
+</file>
+
+<file path=".editorconfig">
+root = true
+
+[*]
+charset = utf-8
+</file>
+
+<file path=".gitattributes">
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+</file>
+
+<file path=".gitignore">
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+*.translation
+export_presets.cfg
+.mono/
+data_*/
+mono_crash.*.json
+</file>
+
+<file path="icon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="124" height="124" x="2" y="2" fill="#363d52" stroke="#212532" stroke-width="4" rx="14"/><g fill="#fff" transform="translate(12.322 12.322)scale(.101)"><path d="M105 673v33q407 354 814 0v-33z"/><path fill="#478cbf" d="m105 673 152 14q12 1 15 14l4 67 132 10 8-61q2-11 15-15h162q13 4 15 15l8 61 132-10 4-67q3-13 15-14l152-14V427q30-39 56-81-35-59-83-108-43 20-82 47-40-37-88-64 7-51 8-102-59-28-123-42-26 43-46 89-49-7-98 0-20-46-46-89-64 14-123 42 1 51 8 102-48 27-88 64-39-27-82-47-48 49-83 108 26 42 56 81zm0 33v39c0 276 813 276 814 0v-39l-134 12-5 69q-2 10-14 13l-162 11q-12 0-16-11l-10-65H446l-10 65q-4 11-16 11l-162-11q-12-3-14-13l-5-69z"/><path d="M483 600c0 34 58 34 58 0v-86c0-34-58-34-58 0z"/><circle cx="725" cy="526" r="90"/><circle cx="299" cy="526" r="90"/></g><g fill="#414042" transform="translate(12.322 12.322)scale(.101)"><circle cx="307" cy="532" r="60"/><circle cx="717" cy="532" r="60"/></g></svg>
+</file>
+
+<file path="icon.svg.import">
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bn8qhgpsgkea1"
+path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://icon.svg"
+dest_files=["res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
+</file>
+
+<file path="project.godot">
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="The kingdom o fnever"
+run/main_scene="uid://cwfwbbs58kcbp"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
+]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
+]
+}
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+</file>
+
+<file path="README.md">
+# The-world-of-never
+Explore and defend a world gripped by climate change—a world now completely frozen. This strange phenomenon has granted humanity new powers, along with an entirely different way of life. However, an empire seeks to harness these powers to subjugate humanity, having already seized a quarter of the territory. Thwart the empire’s objective.
+</file>
+
+</files>

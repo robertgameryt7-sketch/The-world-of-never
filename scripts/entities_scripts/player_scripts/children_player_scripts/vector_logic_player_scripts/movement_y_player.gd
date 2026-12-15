@@ -26,8 +26,8 @@ var air_time: float = 0.0
 # Mide cuanto tiempo el jugador se encuentra en el aire sin importar el maximo que sostiene la variable air_max_time
 var hold_time: float = 0.0
 
-#func _ready() -> void:
-	#keypress_movement_y.the_key_has_stopped_being_pressed.connect(the_entity_is_not_jumping)
+
+
 
 func init_jump(body: CharacterBody2D) -> void:
 	var delta = get_physics_process_delta_time()

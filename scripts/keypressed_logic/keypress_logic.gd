@@ -14,9 +14,7 @@ func _ready() -> void:
 		&"move_up": key_press_movement_y.perform_movement_value_on_the_y_axis 
 	}
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	for keys_group: StringName in actions:
-		if event.is_action_released(keys_group):
-			a_key_has_just_been_released.emit(keys_group)
 		if event.is_action_pressed(keys_group) or event.is_action_released(keys_group):
 			actions[keys_group].call()

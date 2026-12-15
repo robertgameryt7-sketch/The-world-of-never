@@ -10,5 +10,6 @@ func _ready() -> void:
 	movement_y.apply_gravity.connect(apply_gravity_cut)
 
 func apply_gravity_cut() -> void:
+	print("apply_gravity_cut")
 	var new_pressure = position.y * gravity_cut_multiplier
 	send_gravity.emit(new_pressure)

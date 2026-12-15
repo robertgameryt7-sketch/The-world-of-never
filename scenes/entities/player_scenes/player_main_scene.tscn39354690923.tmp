@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
+
+[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/entities_scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
+[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd" id="2_mlqre"]
+[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd" id="3_h5mn7"]
+[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
+[ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
+[ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
+[ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
+radius = 5.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=944561524]
+script = ExtResource("1_ka7yl")
+
+[node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
+
+[node name="VectorLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+unique_name_in_owner = true
+
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=1049214331]
+unique_name_in_owner = true
+script = ExtResource("2_mlqre")
+
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=799868232]
+unique_name_in_owner = true
+script = ExtResource("3_h5mn7")
+
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=93642483]
+unique_name_in_owner = true
+script = ExtResource("4_cy586")
+
+[node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
+unique_name_in_owner = true
+script = ExtResource("3_qtxwu")
+
+[node name="KeypressMovementX" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=2135928006]
+unique_name_in_owner = true
+script = ExtResource("4_0ylln")
+
+[node name="KeypressMovementY" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=217450159]
+unique_name_in_owner = true
+script = ExtResource("6_fqb0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1353426088]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_a83kv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]

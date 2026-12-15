@@ -15,20 +15,23 @@ height = 22.0
 [node name="Player" type="CharacterBody2D" unique_id=944561524]
 script = ExtResource("1_ka7yl")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1640975374]
+offset = Vector2(0, 0.325)
+
 [node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
 
 [node name="VectorLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
 unique_name_in_owner = true
 
-[node name="MovementX" type="Node" parent="PlayerScripts/VectorLogicScript" unique_id=2029184208]
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=1049214331]
 unique_name_in_owner = true
 script = ExtResource("2_mlqre")
 
-[node name="MovementY" type="Node" parent="PlayerScripts/VectorLogicScript" unique_id=1729002378]
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=799868232]
 unique_name_in_owner = true
 script = ExtResource("3_h5mn7")
 
-[node name="GravityLogic" type="Node" parent="PlayerScripts/VectorLogicScript" unique_id=1280487517]
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=93642483]
 unique_name_in_owner = true
 script = ExtResource("4_cy586")
 
@@ -45,7 +48,8 @@ unique_name_in_owner = true
 script = ExtResource("6_fqb0g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1353426088]
-position = Vector2(0, -11)
+position = Vector2(0, -21)
+scale = Vector2(1.925, 1.925)
 shape = SubResource("CapsuleShape2D_a83kv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]

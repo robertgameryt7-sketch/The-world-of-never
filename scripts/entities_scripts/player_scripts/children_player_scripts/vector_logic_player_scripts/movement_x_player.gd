@@ -1,17 +1,16 @@
-extends Node
+extends Node2D
 
 @warning_ignore("unused_signal")
 signal emit_new_movement(new_movement: Vector2)
 signal emit_new_direction(new_direction: bool)
 
-@onready var keypress_movement_logic: Node = %KeypressMovementLogic
+@onready var keypress_movement_logic: Node = %KeypressMovementX
 
 @export var speed: int = 50
 
 
 func _ready() -> void:
 	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
-
 
 func calculate_new_player_move(movement_direction: float) -> void:
 	if movement_direction != 0.0:

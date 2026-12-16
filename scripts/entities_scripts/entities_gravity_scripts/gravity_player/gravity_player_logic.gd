@@ -1,15 +1,16 @@
 extends GravityLogic
 
-signal send_gravity(weight: Vector2)
-
 @onready var movement_y: Node = %MovementY
 
-@export var gravity_cut_multiplier: float = 0.45
+
+@export var gravity_cut_multiplier: float = 2.0
+
 
 func _ready() -> void:
-	movement_y.apply_gravity.connect(apply_gravity_cut)
+	movement_y.apply_enhanced_gravity.connect(apply_gravity_cut)
 
-func apply_gravity_cut() -> void:
-	print("apply_gravity_cut")
-	var new_pressure = position.y * gravity_cut_multiplier
-	send_gravity.emit(new_pressure)
+func apply_gravity_cut(current_velocity_y) -> void:
+	var is_rising: bool = current_velocity_y < 0.0
+	
+	#var new_pressure = position.y * gravity_cut_multiplier
+	#send_pressure.emit(new_pressure)

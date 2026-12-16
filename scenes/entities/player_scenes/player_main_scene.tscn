@@ -12,8 +12,9 @@
 radius = 5.0
 height = 22.0
 
-[node name="Player" type="CharacterBody2D" unique_id=944561524]
+[node name="Player" type="CharacterBody2D" unique_id=944561524 node_paths=PackedStringArray("gravity_logic")]
 script = ExtResource("1_ka7yl")
+gravity_logic = NodePath("PlayerScripts/VectorLogicScript/GravityLogic")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1640975374]
 offset = Vector2(0, 0.325)

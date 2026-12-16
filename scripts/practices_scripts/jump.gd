@@ -84,7 +84,7 @@ func _apply_gravity(body: CharacterBody2D, on_floor: bool, dt: float) -> void:
 
 	var current_gravity: float = gravity
 
-# Si la posición del jugador en el eje y es mayor a 8
+# Si la posición del jugador en el eje y es mayor a 0
 	if body.velocity.y > 0.0:
 		# Cayendo: más gravedad para un aterrizaje firme estilo Mario
 		current_gravity *= fall_gravity_multiplier

@@ -55,11 +55,31 @@ scenes/
   entities/
     player_scenes/
       player_main_scene.tscn
+      player_main_scene.tscn39354690923.tmp
   interface/
     main_interface.tscn
   levels/
     level.tscn
 scripts/
+  entities_scripts/
+    entities_gravity_scripts/
+      gravity_player/
+        gravity_player_logic.gd
+        gravity_player_logic.gd.uid
+      gravity_logic.gd
+      gravity_logic.gd.uid
+    entity_base_script/
+      land_entities.gd
+      land_entities.gd.uid
+    player_scripts/
+      children_player_scripts/
+        vector_logic_player_scripts/
+          movement_x_player.gd
+          movement_x_player.gd.uid
+          movement_y_player.gd
+          movement_y_player.gd.uid
+      main_player_script.gd
+      main_player_script.gd.uid
   keypressed_logic/
     keys_pressed_logic/
       keypress_movement_x.gd
@@ -71,15 +91,6 @@ scripts/
   main_scripts_scenes/
     main_interface.gd
     main_interface.gd.uid
-  player_scripts/
-    children_player_scripts/
-      move_logic_player_scripts/
-        horizontal_movement_player.gd
-        horizontal_movement_player.gd.uid
-        vertical_movement_player.gd
-        vertical_movement_player.gd.uid
-    main_player_script.gd
-    main_player_script.gd.uid
   practices_scripts/
     jump.gd
     jump.gd.uid
@@ -96,7 +107,6 @@ scripts/
 icon.svg
 icon.svg.import
 project.godot
-README.md
 </directory_structure>
 
 <files>
@@ -978,14 +988,15 @@ func wakatime_zip_exists(wakatime_zip: String) -> bool:
 uid://cg2vp0pl0l1bs
 </file>
 
-<file path="scenes/entities/player_scenes/player_main_scene.tscn">
+<file path="scenes/entities/player_scenes/player_main_scene.tscn39354690923.tmp">
 [gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
 
-[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
-[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd" id="2_mlqre"]
-[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd" id="3_h5mn7"]
+[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/entities_scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
+[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd" id="2_mlqre"]
+[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd" id="3_h5mn7"]
 [ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
 [ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
+[ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
 [ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
@@ -997,16 +1008,20 @@ script = ExtResource("1_ka7yl")
 
 [node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
 
-[node name="MoveLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+[node name="VectorLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
 unique_name_in_owner = true
 
-[node name="HorizontalMovement" type="Node" parent="PlayerScripts/MoveLogicScript" unique_id=2029184208]
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=1049214331]
 unique_name_in_owner = true
 script = ExtResource("2_mlqre")
 
-[node name="VerticalMovement" type="Node" parent="PlayerScripts/MoveLogicScript" unique_id=1729002378]
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=799868232]
 unique_name_in_owner = true
 script = ExtResource("3_h5mn7")
+
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=93642483]
+unique_name_in_owner = true
+script = ExtResource("4_cy586")
 
 [node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
 unique_name_in_owner = true
@@ -1086,110 +1101,56 @@ layout_mode = 2
 text = "Exit"
 </file>
 
-<file path="scenes/levels/level.tscn">
-[gd_scene format=3 uid="uid://v8hehu5dbhfs"]
-
-[ext_resource type="PackedScene" uid="uid://b6q25yv5kn2sc" path="res://scenes/entities/player_scenes/player_main_scene.tscn" id="1_377w7"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
-size = Vector2(79, 20)
-
-[node name="Level" type="Node2D" unique_id=606838711]
-position = Vector2(0, 3)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099496423]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=365548041]
-position = Vector2(0, 7)
-shape = SubResource("RectangleShape2D_ftxyw")
-
-[node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
-position = Vector2(0, -4)
+<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd.uid">
+uid://byeern6ay7bgj
 </file>
 
-<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd">
-extends Node
+<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_logic.gd.uid">
+uid://dfo6pbh6moh7e
+</file>
 
-signal send_movement_x_address(direction: float)
+<file path="scripts/entities_scripts/entity_base_script/land_entities.gd">
+extends CharacterBody2D
+class_name LandEntities
 
-#var movement_keys = {
-	#"move_left": {
-		#"function": perform_movement_value_on_the_x_axis
-	#} ,
-	#"move_right": {
-		#"function": perform_movement_value_on_the_x_axis
-	#}
-#}
+@export var gravity_logic: Node2D
 
-#func checked_of_key_pressed(key_pressed: StringName) -> void:
-	#for possible_key in movement_keys:
-		#if possible_key == key_pressed:
-			#movement_keys[possible_key]["function"].call()
+func _ready() -> void:
+	gravity_logic.send_pressure.connect(func(weight) -> void: 
+		velocity.y += weight)
 
-func perform_movement_value_on_the_x_axis() -> void:
-	print("Acaba de llegar el mensaje de respuesta de tecla en el eje x")
-	var new_movement_direction: float = Input.get_axis("move_left", "move_right")
-	send_movement_x_address.emit(new_movement_direction)
+func _physics_process(delta: float) -> void:
+	send_data_to_apply_gravity(delta)
+	move_and_slide()
+
+func send_data_to_apply_gravity(delta) -> void:
+	if is_on_floor() and velocity.y >= 0.0:
+		print(velocity.y)
+		velocity.y  = gravity_logic._apply_gravity(velocity.y,  delta)
+</file>
+
+<file path="scripts/entities_scripts/entity_base_script/land_entities.gd.uid">
+uid://bct0i78gb6t37
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd.uid">
+uid://c7mbpmcfjycmm
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd.uid">
+uid://bmy2b7qrcr5ro
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/main_player_script.gd.uid">
+uid://cx5pk624joqno
 </file>
 
 <file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd.uid">
 uid://ct76voloeuer5
 </file>
 
-<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd">
-extends Node
-
-signal jump_key_was_pressed(is_true: bool)
-
-
-var movement_keys = {
-	"move_up": {
-		"function": perform_movement_value_on_the_y_axis
-	}
-}
-
-func perform_movement_value_on_the_y_axis() -> void:
-	print("Acaba de llegar el mensaje de respuesta de tecla en el eje x")
-	var keep_pressed: bool =  true if Input.is_action_just_pressed("move_up") else Input.is_action_just_released("move_up")
-	if keep_pressed == true:
-		jump_key_was_pressed.emit(true)
-	else:
-		jump_key_was_pressed.emit(false)
-
-func the_jump_key_is_still_being_pressed() -> bool:
-	var keep_pressing: bool = Input.is_action_pressed("move_up")
-	return keep_pressing
-</file>
-
 <file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd.uid">
 uid://crydcw8fwxx2o
-</file>
-
-<file path="scripts/keypressed_logic/keypress_logic.gd">
-extends Node
-
-signal send_key_pressed
-
-@onready var key_press_movement_x: Node = %KeypressMovementX
-@onready var key_press_movement_y: Node = %KeypressMovementY
-
-var actions: Dictionary = {
-	&"move_left":  {
-		&"method": key_press_movement_x.perform_movement_value_on_the_x_axis
-		},
-	&"right": {
-		&"method": key_press_movement_x.perform_movement_value_on_the_x_axis
-		},
-
-	&"jump": {
-		&"method": key_press_movement_y.perform_movement_value_on_the_y_axis 
-		} 
-	}
-
-func _input(event: InputEvent) -> void:
-	for keys_group: StringName in actions:
-		if event.is_action_pressed(keys_group):
-			actions[keys_group][&"method"].call()
 </file>
 
 <file path="scripts/keypressed_logic/keypress_logic.gd.uid">
@@ -1212,174 +1173,6 @@ func start_video_level() -> void:
 
 <file path="scripts/main_scripts_scenes/main_interface.gd.uid">
 uid://cobv8bdphsbut
-</file>
-
-<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd">
-extends Node
-
-@warning_ignore("unused_signal")
-signal emit_new_movement(new_movement: Vector2)
-signal emit_new_direction(new_direction: bool)
-
-@onready var keypress_movement_logic: Node = %KeypressMovementLogic
-
-@export var speed: int = 50
-
-
-func _ready() -> void:
-	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
-
-
-func calculate_new_player_move(movement_direction: float) -> void:
-	if movement_direction != 0.0:
-		var new_direction = Vector2(movement_direction, 0)
-		check_direction(movement_direction)
-		var new_movement = new_direction.x * speed
-		emit_new_movement.emit(new_movement)
-
-func check_direction(movement_direction: float) -> void:
-	if movement_direction == 1:
-		emit_new_direction.emit(true)
-	elif movement_direction == -1:
-		emit_new_direction.emit(false)
-</file>
-
-<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/horizontal_movement_player.gd.uid">
-uid://c7mbpmcfjycmm
-</file>
-
-<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd">
-extends Node
-
-@onready var keypress_movement_logic: Node = %KeypressMovementLogic
-
-@export var air_max_time: float = 1.0
-
-var is_jumping: bool = false
-var entity_time_on_air: float = 0.0
-
-func ready() -> void:
-	keypress_movement_logic.jump_key_was_pressed.connect(func(value) -> void: is_jumping = value)
-</file>
-
-<file path="scripts/player_scripts/children_player_scripts/move_logic_player_scripts/vertical_movement_player.gd.uid">
-uid://bmy2b7qrcr5ro
-</file>
-
-<file path="scripts/player_scripts/main_player_script.gd">
-extends CharacterBody2D
-
-@onready var move_logic_script: Node2D = %MoveLogicScript
-
-func ready() -> void:
-	move_logic_script.emit_new_movement.connect(func(new_movement) -> void: position.x = new_movement)
-	
-
-func _physics_process(_delta: float) -> void:
-	move_and_slide()
-</file>
-
-<file path="scripts/player_scripts/main_player_script.gd.uid">
-uid://cx5pk624joqno
-</file>
-
-<file path="scripts/practices_scripts/jump.gd">
-class_name JumpLogic
-extends Node
-
-@export var jump_impulse: float = -480.0
-@export var max_hold_time: float = 0.22
-@export var jump_cut_multiplier: float = 0.45
-@export var gravity: float = 1200.0
-@export var fall_gravity_multiplier: float = 1.5 # Total de la gravedad si se aplica 1800 
-@export var cut_gravity_multiplier: float = 2.0 # 2400 aún mas pesada la gravedad
-
-# Variable que guarda la cantidad total de segundo en la cual el jugador estuvo en el aire
-var hold_time: float = 0.0
-
-# Tiempo en el cual el jugador mantuvo presionada la tecla de salto
-var air_time: float = 0.0
-
-# Variable la cual examina
-var is_holding_jump: bool = false
-
-var is_variable_jumping: bool = false
-
-func step_jump(body: CharacterBody2D, action_name: String = "jump") -> float:
-	# Obtenemos el delta de físicas actual desde este Node sin depender de recibirlo
-	var dt: float = get_physics_process_delta_time()
-	# Obtenemos el metodo is_on_floor proviniente del characterBody2D
-	var on_floor: bool = body.is_on_floor()
-
-	# Llamamos a la función update_timers
-	_update_timers(dt, on_floor, action_name)
-	_handle_jump_start(body, on_floor, action_name)
-	_handle_jump_release(body, action_name)
-	_apply_gravity(body, on_floor, dt)
-
-	return body.velocity.y
-# Esta función se encarga de actualizar los tiempos de salto en el aire del jugador para utilizarlo en una respectiva logica en otra parte del código:
-# TIEMPOS QUE GUARDA Y MANIPULA (VARIABLES_DE_TIEMPO):
-# air_time: El tiempo total en el cual el jugador estuvo en el aire al presionar la tecla de espacio.
-# hold_time: Tiempo total pero el cual el jugador mantuvo presionada la tecla de espacio hasta el límite
-# Modifica la variable "is_variable_jumping"
-# Modifica la variable "is_holding_jump"
-
-func _update_timers(dt: float, on_floor: bool, action_name: String) -> void:
-	# Si es que el jugador no se encuentra en el aire, reiniciamos el temporizador y volvemos falso a la variable is_variable_jumping
-	if on_floor:
-		air_time = 0.0
-		is_variable_jumping = false
-	# Si el jugador si se encuentra en el aire iniciamos el temporizador aumentadole el valor de delta cada frame
-	else:
-		air_time += dt
-	# Si es que el jugador acaba de presionar la tecla de salto, reiniciamos el temporizador y volvemos true a la variable "is_holding_jump"
-	if Input.is_action_just_pressed(action_name):
-		hold_time = 0.0
-		is_holding_jump = true
-
-# Si es que la variable is_holding_jump es true y el jugador sigue presionando la tecla de salto.
-# Aumentamos el valor del hold_time con delta poniendo como limite la variable max_hold_time
-	if is_holding_jump and Input.is_action_pressed(action_name):
-		# Limitamos hold_time a max_hold_time para no pasar el tope de pulsación
-		hold_time = min(hold_time + dt, max_hold_time)
-# Si es que el jugador acaba soltando la tecla de Jump entonces cambiamos el valor de la variable is_holding_jump a false y así mismo la variable que examina el tiempo en el aire "hold_time".
-	if Input.is_action_just_released(action_name):
-		is_holding_jump = false
-		hold_time = 0.0
-
-func _handle_jump_start(body: CharacterBody2D, on_floor: bool, action_name: String) -> void:
-	# Cláusula de guarda: solo iniciamos salto si tocamos el suelo y se acaba de pulsar
-	if not on_floor or not Input.is_action_just_pressed(action_name):
-		return
-	# Si pasamos a estas lineas de código significa que el jugador se encuentre en el piso acaba de presionar la tecla de "jump en ese mismo frame"
-	body.velocity.y = jump_impulse
-	is_variable_jumping = true
-
-func _handle_jump_release(body: CharacterBody2D, action_name: String) -> void:
-	# Si es que el jugador deja de presionar la tecla de Jump, cortamos la velocidad y verificando si es que la variable "is_variable_jumping" es igual a true y  la velocidad del cuerpo en el eje y es un número negativo (lo cual significa todo esto en conjunto que el jugador se encuentra en el aire) para entonces aplicar una gravedad mucha mas fuerte contra el piso
-	if  Input.is_action_just_released(action_name):
-		if is_variable_jumping and body.velocity.y < 0.0:
-			body.velocity.y *= jump_cut_multiplier
-		is_variable_jumping = false
-
-func _apply_gravity(body: CharacterBody2D, on_floor: bool, dt: float) -> void:
-	# Si es que estamos en el suelo y nuestra velocidad en y es mayor a 0 (lo cual en conjunto significa que el jugador no esta en el aire). Realizamos un return.
-	
-	if on_floor and body.velocity.y >= 0.0:
-		return
-
-	var current_gravity: float = gravity
-
-# Si la posición del jugador en el eje y es mayor a 8
-	if body.velocity.y > 0.0:
-		# Cayendo: más gravedad para un aterrizaje firme estilo Mario
-		current_gravity *= fall_gravity_multiplier
-	elif not is_holding_jump and is_variable_jumping:
-		# Soltó el botón mientras subía: frena con gravedad extra
-		current_gravity *= cut_gravity_multiplier
-	# La velocidad en el eje y del cuerpo siempre va a a estar empujada para abajo cada frame
-	body.velocity.y += current_gravity * dt
 </file>
 
 <file path="scripts/practices_scripts/jump.gd.uid">
@@ -1476,6 +1269,155 @@ editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false
 </file>
 
+<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_logic.gd">
+extends Node2D
+class_name  GravityLogic
+
+signal send_pressure(pressure: float,)
+
+@export var gravity: float = 1200.0
+@export var fall_gravity_multiplier: float = 1.5
+
+func _apply_gravity(current_velocity_y, delta: float) -> float:
+	return current_velocity_y + gravity * get_gravity_multiplier(current_velocity_y)  * delta
+
+func get_gravity_multiplier(current_velocity_y: float) -> float:
+	if current_velocity_y > 0.0:
+		return  fall_gravity_multiplier
+	return 1.0
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd">
+extends Node
+
+signal send_movement_x_address(direction: float)
+
+func perform_movement_value_on_the_x_axis() -> void:
+	var new_movement_direction: float = Input.get_axis("move_left", "move_right")
+	send_movement_x_address.emit(new_movement_direction)
+</file>
+
+<file path="scripts/keypressed_logic/keypress_logic.gd">
+extends Node
+
+signal a_key_has_just_been_released(name: StringName)
+
+@onready var key_press_movement_x: Node = %KeypressMovementX
+@onready var key_press_movement_y: Node = %KeypressMovementY
+
+var actions: Dictionary = {}
+
+func _ready() -> void:
+	actions = {
+		&"move_left": key_press_movement_x.perform_movement_value_on_the_x_axis,
+		&"move_right": key_press_movement_x.perform_movement_value_on_the_x_axis,
+		&"move_up": key_press_movement_y.perform_movement_value_on_the_y_axis 
+	}
+
+func _input(event: InputEvent) -> void:
+	for keys_group: StringName in actions:
+		if event.is_action_pressed(keys_group) or event.is_action_released(keys_group):
+			actions[keys_group].call()
+</file>
+
+<file path="scripts/practices_scripts/jump.gd">
+class_name JumpLogic
+extends Node
+
+@export var jump_impulse: float = -480.0
+@export var max_hold_time: float = 0.22
+@export var jump_cut_multiplier: float = 0.45
+@export var gravity: float = 1200.0
+@export var fall_gravity_multiplier: float = 1.5 # Total de la gravedad si se aplica 1800 
+@export var cut_gravity_multiplier: float = 2.0 # 2400 aún mas pesada la gravedad
+
+# Variable que guarda la cantidad total de segundo en la cual el jugador estuvo en el aire
+var hold_time: float = 0.0
+
+# Tiempo en el cual el jugador mantuvo presionada la tecla de salto
+var air_time: float = 0.0
+
+# Variable la cual examina
+var is_holding_jump: bool = false
+
+var is_variable_jumping: bool = false
+
+func step_jump(body: CharacterBody2D, action_name: String = "jump") -> float:
+	# Obtenemos el delta de físicas actual desde este Node sin depender de recibirlo
+	var dt: float = get_physics_process_delta_time()
+	# Obtenemos el metodo is_on_floor proviniente del characterBody2D
+	var on_floor: bool = body.is_on_floor()
+
+	# Llamamos a la función update_timers
+	_update_timers(dt, on_floor, action_name)
+	_handle_jump_start(body, on_floor, action_name)
+	_handle_jump_release(body, action_name)
+	_apply_gravity(body, on_floor, dt)
+
+	return body.velocity.y
+# Esta función se encarga de actualizar los tiempos de salto en el aire del jugador para utilizarlo en una respectiva logica en otra parte del código:
+# TIEMPOS QUE GUARDA Y MANIPULA (VARIABLES_DE_TIEMPO):
+# air_time: El tiempo total en el cual el jugador estuvo en el aire al presionar la tecla de espacio.
+# hold_time: Tiempo total pero el cual el jugador mantuvo presionada la tecla de espacio hasta el límite
+# Modifica la variable "is_variable_jumping"
+# Modifica la variable "is_holding_jump"
+
+func _update_timers(dt: float, on_floor: bool, action_name: String) -> void:
+	# Si es que el jugador no se encuentra en el aire, reiniciamos el temporizador y volvemos falso a la variable is_variable_jumping
+	if on_floor:
+		air_time = 0.0
+		is_variable_jumping = false
+	# Si el jugador si se encuentra en el aire iniciamos el temporizador aumentadole el valor de delta cada frame
+	else:
+		air_time += dt
+	# Si es que el jugador acaba de presionar la tecla de salto, reiniciamos el temporizador y volvemos true a la variable "is_holding_jump"
+	if Input.is_action_just_pressed(action_name):
+		hold_time = 0.0
+		is_holding_jump = true
+# Si es que la variable is_holding_jump es true y el jugador sigue presionando la tecla de salto.
+# Aumentamos el valor del hold_time con delta poniendo como limite la variable max_hold_time
+	if is_holding_jump and Input.is_action_pressed(action_name):
+		# Limitamos hold_time a max_hold_time para no pasar el tope de pulsación
+		hold_time = min(hold_time + dt, max_hold_time)
+# Si es que el jugador acaba soltando la tecla de Jump entonces cambiamos el valor de la variable is_holding_jump a false y así mismo la variable que examina el tiempo en el aire "hold_time".
+	if Input.is_action_just_released(action_name):
+		is_holding_jump = false
+		hold_time = 0.0
+
+func _handle_jump_start(body: CharacterBody2D, on_floor: bool, action_name: String) -> void:
+	# Cláusula de guarda: solo iniciamos salto si tocamos el suelo y se acaba de pulsar
+	if not on_floor or not Input.is_action_just_pressed(action_name):
+		return
+	# Si pasamos a estas lineas de código significa que el jugador se encuentre en el piso acaba de presionar la tecla de "jump en ese mismo frame"
+	body.velocity.y = jump_impulse
+	is_variable_jumping = true
+
+func _handle_jump_release(body: CharacterBody2D, action_name: String) -> void:
+	# Si es que el jugador deja de presionar la tecla de Jump, cortamos la velocidad y verificando si es que la variable "is_variable_jumping" es igual a true y  la velocidad del cuerpo en el eje y es un número negativo (lo cual significa todo esto en conjunto que el jugador se encuentra en el aire) para entonces aplicar una gravedad mucha mas fuerte contra el piso
+	if  Input.is_action_just_released(action_name):
+		if is_variable_jumping and body.velocity.y < 0.0:
+			body.velocity.y *= jump_cut_multiplier
+		is_variable_jumping = false
+
+func _apply_gravity(body: CharacterBody2D, on_floor: bool, dt: float) -> void:
+	# Si es que estamos en el suelo y nuestra velocidad en y es mayor a 0 (lo cual en conjunto significa que el jugador no esta en el aire). Realizamos un return.
+	
+	if on_floor and body.velocity.y >= 0.0:
+		return
+
+	var current_gravity: float = gravity
+
+# Si la posición del jugador en el eje y es mayor a 0
+	if body.velocity.y > 0.0:
+		# Cayendo: más gravedad para un aterrizaje firme estilo Mario
+		current_gravity *= fall_gravity_multiplier
+	elif not is_holding_jump and is_variable_jumping:
+		# Soltó el botón mientras subía: frena con gravedad extra
+		current_gravity *= cut_gravity_multiplier
+	# La velocidad en el eje y del cuerpo siempre va a a estar empujada para abajo cada frame
+	body.velocity.y += current_gravity * dt
+</file>
+
 <file path="project.godot">
 ; Engine configuration file.
 ; It's best edited using the editor UI and not directly,
@@ -1534,9 +1476,258 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 </file>
 
-<file path="README.md">
-# The-world-of-never
-Explore and defend a world gripped by climate change—a world now completely frozen. This strange phenomenon has granted humanity new powers, along with an entirely different way of life. However, an empire seeks to harness these powers to subjugate humanity, having already seized a quarter of the territory. Thwart the empire’s objective.
+<file path="scenes/entities/player_scenes/player_main_scene.tscn">
+[gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
+
+[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/entities_scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
+[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd" id="2_mlqre"]
+[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd" id="3_h5mn7"]
+[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
+[ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
+[ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
+[ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
+radius = 5.0
+height = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=944561524 node_paths=PackedStringArray("gravity_logic")]
+script = ExtResource("1_ka7yl")
+gravity_logic = NodePath("PlayerScripts/VectorLogicScript/GravityLogic")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1640975374]
+offset = Vector2(0, 0.325)
+
+[node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
+
+[node name="VectorLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+unique_name_in_owner = true
+
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=1049214331]
+unique_name_in_owner = true
+script = ExtResource("2_mlqre")
+
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=799868232]
+unique_name_in_owner = true
+script = ExtResource("3_h5mn7")
+
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=93642483]
+unique_name_in_owner = true
+script = ExtResource("4_cy586")
+
+[node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
+unique_name_in_owner = true
+script = ExtResource("3_qtxwu")
+
+[node name="KeypressMovementX" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=2135928006]
+unique_name_in_owner = true
+script = ExtResource("4_0ylln")
+
+[node name="KeypressMovementY" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=217450159]
+unique_name_in_owner = true
+script = ExtResource("6_fqb0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1353426088]
+position = Vector2(0, -21)
+scale = Vector2(1.925, 1.925)
+shape = SubResource("CapsuleShape2D_a83kv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]
+</file>
+
+<file path="scenes/levels/level.tscn">
+[gd_scene format=3 uid="uid://v8hehu5dbhfs"]
+
+[ext_resource type="PackedScene" uid="uid://b6q25yv5kn2sc" path="res://scenes/entities/player_scenes/player_main_scene.tscn" id="1_377w7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
+size = Vector2(79, 20)
+
+[node name="Level" type="Node2D" unique_id=606838711]
+position = Vector2(0, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099496423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=365548041]
+position = Vector2(0, 7)
+scale = Vector2(2.415, 1)
+shape = SubResource("RectangleShape2D_ftxyw")
+
+[node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
+position = Vector2(0, -4)
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=1353426088]
+position = Vector2(1, -20)
+
+[editable path="CharacterBody2D"]
+</file>
+
+<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd">
+extends GravityLogic
+
+@onready var movement_y: Node = %MovementY
+
+@export var gravity_cut_multiplier: float = 0.45
+
+func _ready() -> void:
+	movement_y.apply_enhanced_gravity.connect(apply_gravity_cut)
+
+func apply_gravity_cut() -> void:
+	var new_pressure = position.y * gravity_cut_multiplier
+	send_pressure.emit(new_pressure)
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd">
+extends Node2D
+
+@warning_ignore("unused_signal")
+signal emit_new_movement(new_movement: float)
+signal emit_new_direction(new_direction: bool)
+
+@onready var keypress_movement_logic: Node = %KeypressMovementX
+
+@export var speed: int = 50
+
+
+func _ready() -> void:
+	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
+
+func calculate_new_player_move(movement_direction: float) -> void:
+	var new_direction = Vector2(movement_direction, 0)
+	if new_direction != null:
+		if new_direction.x != 0.0:
+			check_direction(movement_direction)
+			var new_movement = new_direction.x * speed
+			emit_new_movement.emit(new_movement)
+		elif new_direction.x == 0.0:
+			print("Se cumplio este condicional ", new_direction.x)
+			emit_new_movement.emit(new_direction.x)
+
+func check_direction(movement_direction: float) -> void:
+	if movement_direction == 1.0:
+		emit_new_direction.emit(true)
+	elif movement_direction == -1.0:
+		emit_new_direction.emit(false)
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd">
+extends Node2D
+
+signal send_movement(new_position: Vector2)
+signal apply_gravity
+signal apply_enhanced_gravity
+
+@onready var keypress_movement_y: Node = %KeypressMovementY
+
+const AIR_MAX_TIME: float = 0.25
+const jump_impulse: float = -480.0
+
+# Esta variable determina si es que la tecla de salto se encuentra presionada en este instante.
+
+var is_jumping: bool = false
+
+# Esta variable determina si la entidad se encuentra en el aire
+
+var is_in_air: bool = false:
+	set(new_bool):
+		new_bool = is_in_air
+		if not is_jumping and is_in_air:
+			apply_enhanced_gravity.emit()
+
+var air_time: float = 0.0
+
+# Mide cuanto tiempo el jugador se encuentra en el aire sin importar el maximo que sostiene la variable air_max_time
+var hold_time: float = 0.0
+
+func init_jump(body: CharacterBody2D) -> void:
+	var delta = get_physics_process_delta_time()
+	var on_floor = body.is_on_floor()
+	hold_time = 0.0
+	is_jumping = true
+	update_total_time_on_air(delta, on_floor)
+	update_time_in_the_air(delta)
+	jump_start_verification(on_floor)
+
+func update_total_time_on_air(delta: float, on_floor) -> void:
+	if on_floor == true:
+		air_time = 0.0
+		is_in_air = false
+	else: 
+		air_time += delta
+
+func update_time_in_the_air(delta: float) -> void:
+	if is_jumping == true:
+		hold_time = min(hold_time + delta,  AIR_MAX_TIME)
+
+func the_entity_is_not_jumping(body: CharacterBody2D) -> void:
+	is_jumping = false
+	hold_time = 0.0
+	just_released_jump(body)
+
+# Esta función se encarga observar si justo en el momento en el cual el jugador haya dejado de presionar la tecla de salto. 
+# Se encontraba en el aire para aplicar una mayor gravedad de caída en el script "gravity_player_logic"
+
+func just_released_jump(body: CharacterBody2D) -> void:
+	if is_in_air and body.velocity.y < 0.0:
+		apply_gravity.emit()
+
+func jump_start_verification(is_on_floor: bool) -> void:
+	if hold_time <= AIR_MAX_TIME and is_on_floor:
+		var new_velocity_y =  position.y + jump_impulse
+		send_movement.emit(new_velocity_y)
+		is_in_air = true
+	else:
+		return
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/main_player_script.gd">
+extends LandEntities
+class_name Player
+
+@onready var movement_x: Node2D = %MovementX
+@onready var movement_y: Node2D = %MovementY
+@onready var keypress_movement_y: Node = %KeypressMovementY
+
+
+func _ready() -> void:
+	super()
+	movement_x.emit_new_movement.connect(func(new_movement) -> void:
+		velocity.x = new_movement)
+	keypress_movement_y.jump_key_was_pressed.connect(prepare_jump)
+	keypress_movement_y.jump_key_has_stopped_being_pressed.connect(func() -> void: movement_y.the_entity_is_not_jumping(self))
+	movement_y.send_movement.connect(func(new_movement) -> void: velocity.y = new_movement)
+
+
+func prepare_jump(value: bool) -> void:
+	if value == true:
+		movement_y.init_jump(self)
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd">
+extends Node
+
+signal jump_key_was_pressed(is_true: bool)
+signal jump_key_has_stopped_being_pressed()
+
+@onready var keypress_logic: Node = %KeypressLogicScript
+
+var key_up: StringName = &"move_up"
+
+func _ready() -> void:
+	keypress_logic.a_key_has_just_been_released.connect(func(key_name) -> void:
+		if key_name == key_up:
+			jump_key_has_stopped_being_pressed.emit()
+		pass)
+
+func perform_movement_value_on_the_y_axis() -> void:
+	jump_key_was_pressed.emit(Input.is_action_pressed(key_up))
+
+func on_release() -> bool:
+	return Input.is_action_just_pressed(key_up)
+
+func the_jump_key_is_no_longer_being_pressed() -> bool:
+	var keep_pressing: bool = Input.is_action_just_released(key_up)
+	return keep_pressing
 </file>
 
 </files>

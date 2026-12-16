@@ -21,13 +21,13 @@ var is_in_air: bool = false:
 		if not is_jumping and is_in_air:
 			apply_enhanced_gravity.emit()
 
-var air_time: float = 0.0
+var air_time: float = 0.0:
+	set(new_number):
+		air_time = new_number
+		print(air_time)
 
 # Mide cuanto tiempo el jugador se encuentra en el aire sin importar el maximo que sostiene la variable air_max_time
 var hold_time: float = 0.0
-
-
-
 
 func init_jump(body: CharacterBody2D) -> void:
 	var delta = get_physics_process_delta_time()
@@ -59,10 +59,13 @@ func the_entity_is_not_jumping(body: CharacterBody2D) -> void:
 
 func just_released_jump(body: CharacterBody2D) -> void:
 	if is_in_air and body.velocity.y < 0.0:
-		apply_gravity.emit(body)
+		apply_gravity.emit()
 
 func jump_start_verification(is_on_floor: bool) -> void:
 	if hold_time <= AIR_MAX_TIME and is_on_floor:
 		var new_velocity_y =  position.y + jump_impulse
 		send_movement.emit(new_velocity_y)
 		is_in_air = true
+	else:
+		return
+	

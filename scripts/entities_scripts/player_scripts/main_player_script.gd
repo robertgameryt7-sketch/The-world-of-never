@@ -1,5 +1,5 @@
 extends LandEntities
-class_name Player
+class_name ParentPlayerScript
 
 @onready var movement_x: Node2D = %MovementX
 @onready var movement_y: Node2D = %MovementY

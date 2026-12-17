@@ -302,10 +302,9 @@ unique_name_in_owner = true
 script = ExtResource("2_mlqre")
 base_speed = null
 
-[node name="CalculateSpeedX" type="Node2D" parent="PlayerScripts/VectorLogicScripts/AxisXLogicScripts" unique_id=1730846694 node_paths=PackedStringArray("script_call")]
+[node name="CalculateSpeedX" type="Node2D" parent="PlayerScripts/VectorLogicScripts/AxisXLogicScripts" unique_id=1730846694]
 unique_name_in_owner = true
 script = ExtResource("3_iijs1")
-script_call = NodePath("../../../KeypressLogicScript/KeypressMovementX")
 
 [node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=799868232]
 unique_name_in_owner = true

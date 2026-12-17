@@ -6,7 +6,7 @@ signal aplicate_new_velocity(new_velocity: float)
 const SPRINT_SOURCE: StringName = &"sprint"
 const SPRINT_MULTIPLIER: float = 2.0
 
-@export var script_call: Node 
+@export var script_call: Dictionary
 
 @export var base_speed: float = 50.00
 

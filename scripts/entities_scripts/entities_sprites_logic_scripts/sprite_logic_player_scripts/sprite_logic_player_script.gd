@@ -1,4 +1,4 @@
-extends SsteLogicScript
+extends SpriteLogicScript
 
 @onready var movement_sprite_logic: Node = %MovementSpriteLogic
 

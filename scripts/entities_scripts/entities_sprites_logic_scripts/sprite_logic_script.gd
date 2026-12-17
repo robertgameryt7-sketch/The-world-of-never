@@ -16,7 +16,7 @@ func _ready() -> void:
 func guide_the_entity_correctly(flip_h_value: bool) -> void:
 	animated_sprite_2d.flip_h = flip_h_value
 
-func call_the_corresponding_case(emitted_node: AnimationsGroups.Groups, key_value: StringName) -> void:
+func call_the_corresponding_case(emitted_node: GlobalNodeGroups.Groups, key_value: StringName) -> void:
 	if animations_cases.has(emitted_node):
 		var animations_group: Dictionary = animations_cases[emitted_node]
 		if animations_group.has(key_value):

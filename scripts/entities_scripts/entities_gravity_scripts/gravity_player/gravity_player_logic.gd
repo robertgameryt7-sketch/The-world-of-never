@@ -1,16 +1,14 @@
 extends GravityLogic
 
-@onready var movement_y: Node = %MovementY
 
+@onready var keypress_movement_y: Node = %KeypressMovementY
 
 @export var gravity_cut_multiplier: float = 2.0
 
+var cut_gravity_multiplier: float = 2.0
 
-func _ready() -> void:
-	movement_y.apply_enhanced_gravity.connect(apply_gravity_cut)
-
-func apply_gravity_cut(current_velocity_y) -> void:
+func get_gravity_multiplier(current_velocity_y) -> float:
 	var is_rising: bool = current_velocity_y < 0.0
-	
-	#var new_pressure = position.y * gravity_cut_multiplier
-	#send_pressure.emit(new_pressure)
+	if is_rising and not keypress_movement_y.is_jump_help:
+		return gravity_cut_multiplier
+	return super(current_velocity_y)

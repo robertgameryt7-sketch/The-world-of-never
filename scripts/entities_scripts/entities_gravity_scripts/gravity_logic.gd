@@ -1,7 +1,7 @@
 extends Node2D
 class_name  GravityLogic
 
-signal send_pressure(pressure: float,)
+
 
 @export var gravity: float = 1200.0
 @export var fall_gravity_multiplier: float = 1.5

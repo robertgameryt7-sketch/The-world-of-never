@@ -18,7 +18,13 @@ shape = SubResource("RectangleShape2D_ftxyw")
 [node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
 position = Vector2(0, -4)
 
+[node name="KeypressMovementX" parent="CharacterBody2D/PlayerScripts/KeypressLogicScript" parent_id_path=PackedInt32Array(944561524, 556705590) index="0" unique_id=2135928006]
+increased_speed = [50, 100]
+
 [node name="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=1353426088]
 position = Vector2(1, -20)
+
+[node name="AnimatedSprite2D" parent="CharacterBody2D" index="3" unique_id=1386064828]
+frame_progress = 0.0
 
 [editable path="CharacterBody2D"]

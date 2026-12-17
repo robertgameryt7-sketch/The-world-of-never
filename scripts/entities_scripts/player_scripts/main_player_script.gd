@@ -7,14 +7,11 @@ class_name Player
 
 
 func _ready() -> void:
-	super()
-	movement_x.emit_new_movement.connect(func(new_movement) -> void:
-		velocity.x = new_movement)
+	movement_x.player_moved.connect(func(new_movement) -> void: velocity.x = new_movement)
 	keypress_movement_y.jump_key_was_pressed.connect(prepare_jump)
-	keypress_movement_y.jump_key_has_stopped_being_pressed.connect(func() -> void: movement_y.the_entity_is_not_jumping(self))
 	movement_y.send_movement.connect(func(new_movement) -> void: velocity.y = new_movement)
 
 
-func prepare_jump(value: bool) -> void:
-	if value == true:
+func prepare_jump(is_pressed: bool) -> void:
+	if is_pressed == true:
 		movement_y.init_jump(self)

@@ -10,5 +10,4 @@ func _physics_process(delta: float) -> void:
 func send_data_to_apply_gravity(delta) -> void:
 	if is_on_floor() and velocity.y >= 0.0:
 		return
-	print(velocity.y)
-	velocity.y  = gravity_logic._apply_gravity(velocity.y,  delta) 
+	velocity.y  = gravity_logic.apply_gravity(velocity.y,  delta) 

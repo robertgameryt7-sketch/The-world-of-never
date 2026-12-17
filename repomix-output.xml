@@ -51,26 +51,47 @@ addons/
     README.md
     utils.gd
     utils.gd.uid
+graphics/
+  entities/
+    player_sprites/
+      player_move_sprites/
+        idle.png
+        idle.png.import
+        walk.png
+        walk.png.import
 scenes/
   entities/
     player_scenes/
       player_main_scene.tscn
       player_main_scene.tscn39354690923.tmp
+      player_main_scene.tscn6825705408.tmp
   interface/
     main_interface.tscn
   levels/
     level.tscn
 scripts/
   entities_scripts/
+    entities_base_script/
+      land_entities.gd
+      land_entities.gd.uid
     entities_gravity_scripts/
       gravity_player/
         gravity_player_logic.gd
         gravity_player_logic.gd.uid
       gravity_logic.gd
       gravity_logic.gd.uid
-    entity_base_script/
-      land_entities.gd
-      land_entities.gd.uid
+    entities_helper_scripts/
+      animation_groups.gd
+      animation_groups.gd.uid
+    entities_sprites_logic_scripts/
+      sprite_logic_player_scripts/
+        anim_handler_player/
+          movement_sprite_logic.gd
+          movement_sprite_logic.gd.uid
+        sprite_logic_player_script.gd
+        sprite_logic_player_script.gd.uid
+      sprite_logic_script.gd
+      sprite_logic_script.gd.uid
     player_scripts/
       children_player_scripts/
         vector_logic_player_scripts/
@@ -106,11 +127,431 @@ scripts/
 .gitignore
 icon.svg
 icon.svg.import
+information.md
 project.godot
 </directory_structure>
 
 <files>
 This section contains the contents of the repository's files.
+
+<file path="graphics/entities/player_sprites/player_move_sprites/idle.png.import">
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://c6hksan7jyqr4"
+path="res://.godot/imported/idle.png-efa36db27ed4c5f91ada29713f1d3dfa.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://graphics/entities/player_sprites/player_move_sprites/idle.png"
+dest_files=["res://.godot/imported/idle.png-efa36db27ed4c5f91ada29713f1d3dfa.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+</file>
+
+<file path="graphics/entities/player_sprites/player_move_sprites/walk.png.import">
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://yrfh4380b8p4"
+path="res://.godot/imported/walk.png-38d68341a876c2a7ec7942dd59736f45.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://graphics/entities/player_sprites/player_move_sprites/walk.png"
+dest_files=["res://.godot/imported/walk.png-38d68341a876c2a7ec7942dd59736f45.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+</file>
+
+<file path="scenes/entities/player_scenes/player_main_scene.tscn6825705408.tmp">
+[gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
+
+[ext_resource type="Script" uid="uid://cx5pk624joqno" path="res://scripts/entities_scripts/player_scripts/main_player_script.gd" id="1_ka7yl"]
+[ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd" id="2_mlqre"]
+[ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd" id="3_h5mn7"]
+[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
+[ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
+[ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
+[ext_resource type="Script" uid="uid://dpkha857tq6ud" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/sprite_logic_player_script.gd" id="5_moj2l"]
+[ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
+[ext_resource type="Texture2D" uid="uid://c6hksan7jyqr4" path="res://graphics/entities/player_sprites/player_move_sprites/idle.png" id="9_j2spe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
+radius = 5.0
+height = 22.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqx4x"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlhpy"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iijs1"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkvhl"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(360, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbnyg"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(480, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5hs7"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(600, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shmpo"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(720, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bug0n"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(840, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bq72"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(960, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_woqeq"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1080, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybk47"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1200, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3pbr"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1320, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkxw4"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1440, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0b5p"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1560, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3ut1"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1680, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tqjq"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1800, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcbq7"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1920, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqj8d"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2040, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukex2"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2160, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5g1a"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2280, 0, 120, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_moj2l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqx4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlhpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iijs1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkvhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbnyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5hs7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shmpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bug0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bq72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_woqeq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybk47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3pbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0b5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3ut1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tqjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcbq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqj8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukex2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5g1a")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=944561524 node_paths=PackedStringArray("gravity_logic")]
+script = ExtResource("1_ka7yl")
+gravity_logic = NodePath("PlayerScripts/VectorLogicScripts/GravityLogic")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1640975374]
+offset = Vector2(0, 0.325)
+
+[node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
+
+[node name="VectorLogicScripts" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+unique_name_in_owner = true
+
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=1049214331]
+unique_name_in_owner = true
+script = ExtResource("2_mlqre")
+
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=799868232]
+unique_name_in_owner = true
+script = ExtResource("3_h5mn7")
+
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=93642483]
+unique_name_in_owner = true
+script = ExtResource("4_cy586")
+
+[node name="SpriteLogicScript" type="Node" parent="PlayerScripts" unique_id=1825551135 node_paths=PackedStringArray("movement_x", "animated_sprite_2d")]
+unique_name_in_owner = true
+script = ExtResource("5_moj2l")
+movement_x = NodePath("../VectorLogicScripts/MovementX")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Node" type="Node" parent="PlayerScripts/SpriteLogicScript" unique_id=1973267901]
+unique_name_in_owner = true
+
+[node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
+unique_name_in_owner = true
+script = ExtResource("3_qtxwu")
+
+[node name="KeypressMovementX" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=2135928006]
+unique_name_in_owner = true
+script = ExtResource("4_0ylln")
+
+[node name="KeypressMovementY" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=217450159]
+unique_name_in_owner = true
+script = ExtResource("6_fqb0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1353426088]
+position = Vector2(0, -21)
+scale = Vector2(1.925, 1.925)
+shape = SubResource("CapsuleShape2D_a83kv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]
+position = Vector2(0, -26.415)
+scale = Vector2(0.63, 0.63)
+sprite_frames = SubResource("SpriteFrames_moj2l")
+animation = &"Idle"
+</file>
+
+<file path="scripts/entities_scripts/entities_base_script/land_entities.gd">
+extends CharacterBody2D
+class_name LandEntities
+
+@export var gravity_logic: Node2D
+
+func _physics_process(delta: float) -> void:
+	send_data_to_apply_gravity(delta)
+	move_and_slide()
+
+func send_data_to_apply_gravity(delta) -> void:
+	if is_on_floor() and velocity.y >= 0.0:
+		return
+	velocity.y  = gravity_logic.apply_gravity(velocity.y,  delta)
+</file>
+
+<file path="scripts/entities_scripts/entities_base_script/land_entities.gd.uid">
+uid://bct0i78gb6t37
+</file>
+
+<file path="scripts/entities_scripts/entities_helper_scripts/animation_groups.gd">
+extends Node
+class_name AnimationsGroups
+
+enum Groups {
+	MOVEMENT_X,
+	MOVEMENT_Y,
+	GRAVITY_LOGIC
+}
+</file>
+
+<file path="scripts/entities_scripts/entities_helper_scripts/animation_groups.gd.uid">
+uid://dujwy6ygke5m3
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/anim_handler_player/movement_sprite_logic.gd">
+extends Node
+
+const ANIMATION_NAMES: Dictionary = {
+	&"idle": &"idle",
+	&"walk": &"walk",
+	 &"run": &"run"
+}
+
+func switch_to_motion_animation(animated_sprite_2d: AnimatedSprite2D, animation_to_play: StringName) -> void:
+	if  not ANIMATION_NAMES.has(animation_to_play):
+		return
+	var animation_name: StringName = ANIMATION_NAMES[animation_to_play]
+	if  animated_sprite_2d.animation  == animation_name:
+		return	
+	animated_sprite_2d.play(animation_name)
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/anim_handler_player/movement_sprite_logic.gd.uid">
+uid://cnqa66iunf64w
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/sprite_logic_player_script.gd">
+extends SpriteLogicScript
+
+@onready var movement_sprite_logic: Node = %MovementSpriteLogic
+
+func _ready() -> void:
+	super()
+	animations_cases = { 
+		AnimationsGroups.Groups.MOVEMENT_X: {
+			"idle": movement_sprite_logic.switch_to_motion_animation,
+			"walk": movement_sprite_logic.switch_to_motion_animation,
+			"run": movement_sprite_logic.switch_to_motion_animation
+		},
+	}
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/sprite_logic_player_script.gd.uid">
+uid://dpkha857tq6ud
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_script.gd">
+extends Node
+class_name SpriteLogicScript
+
+@export var movement_x: Node 
+@export var animated_sprite_2d: AnimatedSprite2D
+
+var animations_cases: Dictionary = {
+	
+}
+
+func _ready() -> void:
+	movement_x.emit_new_direction.connect(guide_the_entity_correctly)
+	movement_x.send_animation.connect(call_the_corresponding_case)
+
+
+func guide_the_entity_correctly(flip_h_value: bool) -> void:
+	animated_sprite_2d.flip_h = flip_h_value
+
+func call_the_corresponding_case(emitted_node: AnimationsGroups.Groups, key_value: StringName) -> void:
+	if animations_cases.has(emitted_node):
+		var animations_group: Dictionary = animations_cases[emitted_node]
+		if animations_group.has(key_value):
+			animations_group[key_value].call(animated_sprite_2d, key_value)
+</file>
+
+<file path="scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_script.gd.uid">
+uid://lr1pk6dhx0ta
+</file>
+
+<file path="information.md">
+Bien, he realizado la lógica en la cual tú me estás diciendo para realizar la reproducción de lógica de animaciones del jugador dependiendo de lo que esté sucediendo dentro de sus mecánicas. Ahora toca refactorizar y arreglar y implementar dentro de la lógica de pulsación para realizar determinada lógica, la cual tiene el jugador. Ahora nos planteamos el reto de realizar la lógica de aceleración (la variable speed dentro del script de movement_x). Primero, si es que el jugador está caminando y presiona la tecla de Shift, va a poder ir mucho más rápido. Va a poder multiplicar su aceleración por 2. En este caso, sé que estoy realizando una solución muy fácil. Y es que simplemente estipulo los valores predeterminados, pero yo creo que sería mejor realizar una lógica en la cual multipliquemos o dividimos por sí de determinados enemigos, ya que este va a ser un videojuego. ambientado en un en un mundo devorado por el hielo. Algunos enemigos van a poder ralentizar al jugador. Yo creo que podríamos realizar diferentes mecánicas para aumentar su aceleración. Pero no creo que sea lo ideal estar realizándolo a través de diferentes valores predeterminados y que en el mismo script de "movement_x" pueda calcular la aceleración actual dependiendo de las circunstancias en las cuales haya sucedido dentro del videojuego.
+</file>
 
 <file path="addons/godot_super-wakatime/api_key_prompt.tscn">
 [gd_scene load_steps=3 format=3 uid="uid://bv3rxl15k7bj6"]
@@ -1109,30 +1550,6 @@ uid://byeern6ay7bgj
 uid://dfo6pbh6moh7e
 </file>
 
-<file path="scripts/entities_scripts/entity_base_script/land_entities.gd">
-extends CharacterBody2D
-class_name LandEntities
-
-@export var gravity_logic: Node2D
-
-func _ready() -> void:
-	gravity_logic.send_pressure.connect(func(weight) -> void: 
-		velocity.y += weight)
-
-func _physics_process(delta: float) -> void:
-	send_data_to_apply_gravity(delta)
-	move_and_slide()
-
-func send_data_to_apply_gravity(delta) -> void:
-	if is_on_floor() and velocity.y >= 0.0:
-		print(velocity.y)
-		velocity.y  = gravity_logic._apply_gravity(velocity.y,  delta)
-</file>
-
-<file path="scripts/entities_scripts/entity_base_script/land_entities.gd.uid">
-uid://bct0i78gb6t37
-</file>
-
 <file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd.uid">
 uid://c7mbpmcfjycmm
 </file>
@@ -1269,38 +1686,30 @@ editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false
 </file>
 
-<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_logic.gd">
-extends Node2D
-class_name  GravityLogic
-
-signal send_pressure(pressure: float,)
-
-@export var gravity: float = 1200.0
-@export var fall_gravity_multiplier: float = 1.5
-
-func _apply_gravity(current_velocity_y, delta: float) -> float:
-	return current_velocity_y + gravity * get_gravity_multiplier(current_velocity_y)  * delta
-
-func get_gravity_multiplier(current_velocity_y: float) -> float:
-	if current_velocity_y > 0.0:
-		return  fall_gravity_multiplier
-	return 1.0
-</file>
-
 <file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd">
 extends Node
 
 signal send_movement_x_address(direction: float)
+signal send_increased_speed(new_speed: float)
+
+@export var increased_speed: Array = [50, 100] 
+
+const possible_keystrokes: Array = [ "move_fast"]
 
 func perform_movement_value_on_the_x_axis() -> void:
 	var new_movement_direction: float = Input.get_axis("move_left", "move_right")
 	send_movement_x_address.emit(new_movement_direction)
+
+func prepare_increased_speed() -> void:
+	if not Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right"):
+		if Input.is_action_pressed(possible_keystrokes[0]):
+			send_increased_speed.emit(increased_speed[1])
+		elif Input.is_action_just_released(possible_keystrokes[0]):
+			send_increased_speed.emit(increased_speed[0])
 </file>
 
 <file path="scripts/keypressed_logic/keypress_logic.gd">
 extends Node
-
-signal a_key_has_just_been_released(name: StringName)
 
 @onready var key_press_movement_x: Node = %KeypressMovementX
 @onready var key_press_movement_y: Node = %KeypressMovementY
@@ -1309,15 +1718,201 @@ var actions: Dictionary = {}
 
 func _ready() -> void:
 	actions = {
-		&"move_left": key_press_movement_x.perform_movement_value_on_the_x_axis,
-		&"move_right": key_press_movement_x.perform_movement_value_on_the_x_axis,
-		&"move_up": key_press_movement_y.perform_movement_value_on_the_y_axis 
+		AnimationsGroups.Groups.MOVEMENT_X: {
+			&"move_left": key_press_movement_x.perform_movement_value_on_the_x_axis,
+			&"move_right": key_press_movement_x.perform_movement_value_on_the_x_axis,
+			&"move_fast": key_press_movement_x.prepare_increased_speed
+			},
+		AnimationsGroups.Groups.MOVEMENT_Y: {
+			&"move_up": key_press_movement_y.perform_movement_value_on_the_y_axis, 
+		}
 	}
 
 func _input(event: InputEvent) -> void:
-	for keys_group: StringName in actions:
+	#for keys_group: StringName in actions:
+	
 		if event.is_action_pressed(keys_group) or event.is_action_released(keys_group):
 			actions[keys_group].call()
+</file>
+
+<file path="project.godot">
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="The kingdom o fnever"
+run/main_scene="uid://cwfwbbs58kcbp"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
+]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
+]
+}
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+move_fast={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+</file>
+
+<file path="scenes/levels/level.tscn">
+[gd_scene format=3 uid="uid://v8hehu5dbhfs"]
+
+[ext_resource type="PackedScene" uid="uid://b6q25yv5kn2sc" path="res://scenes/entities/player_scenes/player_main_scene.tscn" id="1_377w7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
+size = Vector2(79, 20)
+
+[node name="Level" type="Node2D" unique_id=606838711]
+position = Vector2(0, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099496423]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=365548041]
+position = Vector2(0, 7)
+scale = Vector2(2.415, 1)
+shape = SubResource("RectangleShape2D_ftxyw")
+
+[node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
+position = Vector2(0, -4)
+
+[node name="KeypressMovementX" parent="CharacterBody2D/PlayerScripts/KeypressLogicScript" parent_id_path=PackedInt32Array(944561524, 556705590) index="0" unique_id=2135928006]
+increased_speed = null
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=1353426088]
+position = Vector2(1, -20)
+
+[node name="AnimatedSprite2D" parent="CharacterBody2D" index="3" unique_id=1386064828]
+frame_progress = 0.0
+
+[editable path="CharacterBody2D"]
+</file>
+
+<file path="scripts/entities_scripts/entities_gravity_scripts/gravity_logic.gd">
+extends Node2D
+class_name  GravityLogic
+
+
+
+@export var gravity: float = 1200.0
+@export var fall_gravity_multiplier: float = 1.5
+
+func apply_gravity(current_velocity_y, delta: float) -> float:
+	return current_velocity_y + gravity * get_gravity_multiplier(current_velocity_y)  * delta
+
+func get_gravity_multiplier(current_velocity_y: float) -> float:
+	if current_velocity_y > 0.0:
+		return  fall_gravity_multiplier
+	return 1.0
+</file>
+
+<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd">
+extends Node2D
+
+@warning_ignore("unused_signal")
+signal player_moved(new_movement: float, animation: StringName)
+signal emit_new_direction(new_direction: bool)
+signal send_animation(groups: AnimationsGroups.Groups, animation: StringName)
+
+@onready var keypress_movement_logic: Node = %KeypressMovementX
+
+
+@export var speed: int = 50
+
+const SPEED_VALUES: Dictionary = {
+		50: &"walk",
+		100: &"run",
+		25: &"slow",
+		0: &"idle"
+}
+
+func _ready() -> void:
+	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
+	keypress_movement_logic.send_increased_speed.connect(change_speed)
+
+func calculate_new_player_move(movement_direction: float) -> void:
+	print("¿Te estas logrando ejecutar para realizar el movimiento ", movement_direction, speed)
+	var new_direction = Vector2(movement_direction, 0)
+	if new_direction != null:
+		if new_direction.x != 0.0:
+			check_direction(movement_direction)
+			var new_movement = new_direction.x * speed
+			verifier_current_speed(new_movement)
+			player_moved.emit(new_movement)
+		elif new_direction.x == 0.0:
+			verifier_current_speed(new_direction.x)
+			player_moved.emit(new_direction.x)
+
+func verifier_current_speed(current_velocity: float) -> void:
+	for value in SPEED_VALUES:
+		if value == absf(current_velocity):
+			send_animation.emit(AnimationsGroups.Groups.MOVEMENT_X, SPEED_VALUES[value])
+
+func change_speed(new_speed) -> void:
+	speed = new_speed
+
+func check_direction(movement_direction: float) -> void:
+	if movement_direction == 1.0:
+		emit_new_direction.emit(false)
+	elif movement_direction == -1.0:
+		emit_new_direction.emit(true)
+</file>
+
+<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd">
+extends Node
+
+signal jump_key_was_pressed(is_true: bool)
+
+var key_up: StringName = &"move_up"
+
+func perform_movement_value_on_the_y_axis() -> void:
+	jump_key_was_pressed.emit(Input.is_action_pressed(key_up))
+
+func is_jump_help() -> bool:
+	return Input.is_action_pressed(key_up)
 </file>
 
 <file path="scripts/practices_scripts/jump.gd">
@@ -1418,64 +2013,6 @@ func _apply_gravity(body: CharacterBody2D, on_floor: bool, dt: float) -> void:
 	body.velocity.y += current_gravity * dt
 </file>
 
-<file path="project.godot">
-; Engine configuration file.
-; It's best edited using the editor UI and not directly,
-; since the parameters that go here are not all obvious.
-;
-; Format:
-;   [section] ; section goes between []
-;   param=value ; assign values to parameters
-
-config_version=5
-
-[application]
-
-config/name="The kingdom o fnever"
-run/main_scene="uid://cwfwbbs58kcbp"
-config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
-
-[display]
-
-window/size/viewport_width=1280
-window/size/viewport_height=720
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
-
-[input]
-
-move_left={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
-]
-}
-move_right={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
-]
-}
-move_up={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
-]
-}
-
-[physics]
-
-3d/physics_engine="Jolt Physics"
-
-[rendering]
-
-rendering_device/driver.windows="d3d12"
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
-</file>
-
 <file path="scenes/entities/player_scenes/player_main_scene.tscn">
 [gd_scene format=3 uid="uid://b6q25yv5kn2sc"]
 
@@ -1485,35 +2022,315 @@ renderer/rendering_method.mobile="gl_compatibility"
 [ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
 [ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
 [ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
+[ext_resource type="Script" uid="uid://dpkha857tq6ud" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/sprite_logic_player_script.gd" id="5_moj2l"]
 [ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
+[ext_resource type="Script" uid="uid://cnqa66iunf64w" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/anim_handler_player/movement_sprite_logic.gd" id="6_nlhpy"]
+[ext_resource type="Texture2D" uid="uid://c6hksan7jyqr4" path="res://graphics/entities/player_sprites/player_move_sprites/idle.png" id="9_j2spe"]
+[ext_resource type="Texture2D" uid="uid://yrfh4380b8p4" path="res://graphics/entities/player_sprites/player_move_sprites/walk.png" id="10_bqx4x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
 radius = 5.0
 height = 22.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqx4x"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlhpy"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iijs1"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkvhl"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(360, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbnyg"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(480, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5hs7"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(600, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shmpo"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(720, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bug0n"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(840, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bq72"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(960, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_woqeq"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1080, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybk47"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1200, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3pbr"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1320, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkxw4"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1440, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0b5p"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1560, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3ut1"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1680, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tqjq"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1800, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcbq7"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(1920, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqj8d"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2040, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukex2"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2160, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5g1a"]
+atlas = ExtResource("9_j2spe")
+region = Rect2(2280, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0vix"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaxfb"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_334wv"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7mbi"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(360, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82k8y"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(480, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3rxf"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(600, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63noh"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(720, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc0se"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(840, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlruv"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(960, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojv1h"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1080, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5813c"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1200, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jpop"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1320, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5lc6"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1440, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1c5f0"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1560, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2uao"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1680, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1ajq"]
+atlas = ExtResource("10_bqx4x")
+region = Rect2(1800, 0, 120, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_moj2l"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_bqx4x")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_nlhpy")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_iijs1")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_xkvhl")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_rbnyg")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_y5hs7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_shmpo")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_bug0n")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_0bq72")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_woqeq")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ybk47")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_h3pbr")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_hkxw4")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_i0b5p")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_r3ut1")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_8tqjq")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_pcbq7")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_pqj8d")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ukex2")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_h5g1a")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_l0vix")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_oaxfb")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_334wv")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_g7mbi")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_82k8y")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_h3rxf")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_63noh")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_fc0se")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_nlruv")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_ojv1h")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_5813c")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_4jpop")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_j5lc6")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_1c5f0")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_c2uao")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_o1ajq")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=944561524 node_paths=PackedStringArray("gravity_logic")]
 script = ExtResource("1_ka7yl")
-gravity_logic = NodePath("PlayerScripts/VectorLogicScript/GravityLogic")
+gravity_logic = NodePath("PlayerScripts/VectorLogicScripts/GravityLogic")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1640975374]
 offset = Vector2(0, 0.325)
+zoom = Vector2(2.765, 2.765)
 
 [node name="PlayerScripts" type="Node2D" parent="." unique_id=303695141]
 
-[node name="VectorLogicScript" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
+[node name="VectorLogicScripts" type="Node2D" parent="PlayerScripts" unique_id=1285098136]
 unique_name_in_owner = true
 
-[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=1049214331]
+[node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=1049214331]
 unique_name_in_owner = true
 script = ExtResource("2_mlqre")
 
-[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=799868232]
+[node name="MovementY" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=799868232]
 unique_name_in_owner = true
 script = ExtResource("3_h5mn7")
 
-[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScript" unique_id=93642483]
+[node name="GravityLogic" type="Node2D" parent="PlayerScripts/VectorLogicScripts" unique_id=93642483]
 unique_name_in_owner = true
 script = ExtResource("4_cy586")
+
+[node name="SpriteLogicScript" type="Node" parent="PlayerScripts" unique_id=1825551135 node_paths=PackedStringArray("movement_x", "animated_sprite_2d")]
+unique_name_in_owner = true
+script = ExtResource("5_moj2l")
+movement_x = NodePath("../VectorLogicScripts/MovementX")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="MovementSpriteLogic" type="Node" parent="PlayerScripts/SpriteLogicScript" unique_id=1973267901]
+unique_name_in_owner = true
+script = ExtResource("6_nlhpy")
 
 [node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
 unique_name_in_owner = true
@@ -1522,6 +2339,7 @@ script = ExtResource("3_qtxwu")
 [node name="KeypressMovementX" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=2135928006]
 unique_name_in_owner = true
 script = ExtResource("4_0ylln")
+increased_speed = null
 
 [node name="KeypressMovementY" type="Node" parent="PlayerScripts/KeypressLogicScript" unique_id=217450159]
 unique_name_in_owner = true
@@ -1533,151 +2351,43 @@ scale = Vector2(1.925, 1.925)
 shape = SubResource("CapsuleShape2D_a83kv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1386064828]
-</file>
-
-<file path="scenes/levels/level.tscn">
-[gd_scene format=3 uid="uid://v8hehu5dbhfs"]
-
-[ext_resource type="PackedScene" uid="uid://b6q25yv5kn2sc" path="res://scenes/entities/player_scenes/player_main_scene.tscn" id="1_377w7"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftxyw"]
-size = Vector2(79, 20)
-
-[node name="Level" type="Node2D" unique_id=606838711]
-position = Vector2(0, 3)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2099496423]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=365548041]
-position = Vector2(0, 7)
-scale = Vector2(2.415, 1)
-shape = SubResource("RectangleShape2D_ftxyw")
-
-[node name="CharacterBody2D" parent="." unique_id=944561524 instance=ExtResource("1_377w7")]
-position = Vector2(0, -4)
-
-[node name="CollisionShape2D" parent="CharacterBody2D" index="2" unique_id=1353426088]
-position = Vector2(1, -20)
-
-[editable path="CharacterBody2D"]
+position = Vector2(0, -26.415)
+scale = Vector2(0.63, 0.63)
+sprite_frames = SubResource("SpriteFrames_moj2l")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.7315037
 </file>
 
 <file path="scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd">
 extends GravityLogic
 
-@onready var movement_y: Node = %MovementY
 
-@export var gravity_cut_multiplier: float = 0.45
+@onready var keypress_movement_y: Node = %KeypressMovementY
 
-func _ready() -> void:
-	movement_y.apply_enhanced_gravity.connect(apply_gravity_cut)
+@export var gravity_cut_multiplier: float = 2.0
 
-func apply_gravity_cut() -> void:
-	var new_pressure = position.y * gravity_cut_multiplier
-	send_pressure.emit(new_pressure)
-</file>
+var cut_gravity_multiplier: float = 2.0
 
-<file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_x_player.gd">
-extends Node2D
-
-@warning_ignore("unused_signal")
-signal emit_new_movement(new_movement: float)
-signal emit_new_direction(new_direction: bool)
-
-@onready var keypress_movement_logic: Node = %KeypressMovementX
-
-@export var speed: int = 50
-
-
-func _ready() -> void:
-	keypress_movement_logic.send_movement_x_address.connect(calculate_new_player_move)
-
-func calculate_new_player_move(movement_direction: float) -> void:
-	var new_direction = Vector2(movement_direction, 0)
-	if new_direction != null:
-		if new_direction.x != 0.0:
-			check_direction(movement_direction)
-			var new_movement = new_direction.x * speed
-			emit_new_movement.emit(new_movement)
-		elif new_direction.x == 0.0:
-			print("Se cumplio este condicional ", new_direction.x)
-			emit_new_movement.emit(new_direction.x)
-
-func check_direction(movement_direction: float) -> void:
-	if movement_direction == 1.0:
-		emit_new_direction.emit(true)
-	elif movement_direction == -1.0:
-		emit_new_direction.emit(false)
+func get_gravity_multiplier(current_velocity_y) -> float:
+	var is_rising: bool = current_velocity_y < 0.0
+	if is_rising and not keypress_movement_y.is_jump_help:
+		return gravity_cut_multiplier
+	return super(current_velocity_y)
 </file>
 
 <file path="scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd">
 extends Node2D
 
-signal send_movement(new_position: Vector2)
-signal apply_gravity
-signal apply_enhanced_gravity
+signal send_movement(impulse: float)
 
 @onready var keypress_movement_y: Node = %KeypressMovementY
 
-const AIR_MAX_TIME: float = 0.25
-const jump_impulse: float = -480.0
-
-# Esta variable determina si es que la tecla de salto se encuentra presionada en este instante.
-
-var is_jumping: bool = false
-
-# Esta variable determina si la entidad se encuentra en el aire
-
-var is_in_air: bool = false:
-	set(new_bool):
-		new_bool = is_in_air
-		if not is_jumping and is_in_air:
-			apply_enhanced_gravity.emit()
-
-var air_time: float = 0.0
-
-# Mide cuanto tiempo el jugador se encuentra en el aire sin importar el maximo que sostiene la variable air_max_time
-var hold_time: float = 0.0
+@export var jump_impulse: float = -480.0
 
 func init_jump(body: CharacterBody2D) -> void:
-	var delta = get_physics_process_delta_time()
-	var on_floor = body.is_on_floor()
-	hold_time = 0.0
-	is_jumping = true
-	update_total_time_on_air(delta, on_floor)
-	update_time_in_the_air(delta)
-	jump_start_verification(on_floor)
-
-func update_total_time_on_air(delta: float, on_floor) -> void:
-	if on_floor == true:
-		air_time = 0.0
-		is_in_air = false
-	else: 
-		air_time += delta
-
-func update_time_in_the_air(delta: float) -> void:
-	if is_jumping == true:
-		hold_time = min(hold_time + delta,  AIR_MAX_TIME)
-
-func the_entity_is_not_jumping(body: CharacterBody2D) -> void:
-	is_jumping = false
-	hold_time = 0.0
-	just_released_jump(body)
-
-# Esta función se encarga observar si justo en el momento en el cual el jugador haya dejado de presionar la tecla de salto. 
-# Se encontraba en el aire para aplicar una mayor gravedad de caída en el script "gravity_player_logic"
-
-func just_released_jump(body: CharacterBody2D) -> void:
-	if is_in_air and body.velocity.y < 0.0:
-		apply_gravity.emit()
-
-func jump_start_verification(is_on_floor: bool) -> void:
-	if hold_time <= AIR_MAX_TIME and is_on_floor:
-		var new_velocity_y =  position.y + jump_impulse
-		send_movement.emit(new_velocity_y)
-		is_in_air = true
-	else:
-		return
+	if body.is_on_floor():
+		send_movement.emit(jump_impulse)
 </file>
 
 <file path="scripts/entities_scripts/player_scripts/main_player_script.gd">
@@ -1690,44 +2400,14 @@ class_name Player
 
 
 func _ready() -> void:
-	super()
-	movement_x.emit_new_movement.connect(func(new_movement) -> void:
-		velocity.x = new_movement)
+	movement_x.player_moved.connect(func(new_movement) -> void: velocity.x = new_movement)
 	keypress_movement_y.jump_key_was_pressed.connect(prepare_jump)
-	keypress_movement_y.jump_key_has_stopped_being_pressed.connect(func() -> void: movement_y.the_entity_is_not_jumping(self))
 	movement_y.send_movement.connect(func(new_movement) -> void: velocity.y = new_movement)
 
 
-func prepare_jump(value: bool) -> void:
-	if value == true:
+func prepare_jump(is_pressed: bool) -> void:
+	if is_pressed == true:
 		movement_y.init_jump(self)
-</file>
-
-<file path="scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd">
-extends Node
-
-signal jump_key_was_pressed(is_true: bool)
-signal jump_key_has_stopped_being_pressed()
-
-@onready var keypress_logic: Node = %KeypressLogicScript
-
-var key_up: StringName = &"move_up"
-
-func _ready() -> void:
-	keypress_logic.a_key_has_just_been_released.connect(func(key_name) -> void:
-		if key_name == key_up:
-			jump_key_has_stopped_being_pressed.emit()
-		pass)
-
-func perform_movement_value_on_the_y_axis() -> void:
-	jump_key_was_pressed.emit(Input.is_action_pressed(key_up))
-
-func on_release() -> bool:
-	return Input.is_action_just_pressed(key_up)
-
-func the_jump_key_is_no_longer_being_pressed() -> bool:
-	var keep_pressing: bool = Input.is_action_just_released(key_up)
-	return keep_pressing
 </file>
 
 </files>

@@ -4,14 +4,15 @@
 [ext_resource type="Script" uid="uid://c7mbpmcfjycmm" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_in_x_scripts/movement_x_player.gd" id="2_mlqre"]
 [ext_resource type="Script" uid="uid://bmy2b7qrcr5ro" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_y_player.gd" id="3_h5mn7"]
 [ext_resource type="Script" uid="uid://da25uum4elx1e" path="res://scripts/entities_scripts/player_scripts/children_player_scripts/vector_logic_player_scripts/movement_in_x_scripts/calculate_speed_x_player_script.gd" id="3_iijs1"]
-[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic.gd" id="3_qtxwu"]
+[ext_resource type="Script" uid="uid://budv6oxx4yk8n" path="res://scripts/keypressed_logic/keypress_logic_script.gd" id="3_qtxwu"]
 [ext_resource type="Script" uid="uid://ct76voloeuer5" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_x.gd" id="4_0ylln"]
 [ext_resource type="Script" uid="uid://byeern6ay7bgj" path="res://scripts/entities_scripts/entities_gravity_scripts/gravity_player/gravity_player_logic.gd" id="4_cy586"]
 [ext_resource type="Script" uid="uid://dpkha857tq6ud" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/sprite_logic_player_script.gd" id="5_moj2l"]
 [ext_resource type="Script" uid="uid://crydcw8fwxx2o" path="res://scripts/keypressed_logic/keys_pressed_logic/keypress_movement_y.gd" id="6_fqb0g"]
-[ext_resource type="Script" uid="uid://cnqa66iunf64w" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/anim_handler_player/movement_sprite_logic.gd" id="6_nlhpy"]
+[ext_resource type="Script" uid="uid://d4avspopsqbyk" path="res://scripts/entities_scripts/entities_sprites_logic_scripts/sprite_logic_player_scripts/anim_handler_player/movement_sprite_player_logic.gd" id="7_xkvhl"]
 [ext_resource type="Texture2D" uid="uid://c6hksan7jyqr4" path="res://graphics/entities/player_sprites/player_move_sprites/idle.png" id="9_j2spe"]
 [ext_resource type="Texture2D" uid="uid://yrfh4380b8p4" path="res://graphics/entities/player_sprites/player_move_sprites/walk.png" id="10_bqx4x"]
+[ext_resource type="Texture2D" uid="uid://c7doi2unt42df" path="res://graphics/entities/player_sprites/player_move_sprites/run.png" id="12_xkvhl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a83kv"]
 radius = 5.0
@@ -96,6 +97,62 @@ region = Rect2(2160, 0, 120, 120)
 [sub_resource type="AtlasTexture" id="AtlasTexture_h5g1a"]
 atlas = ExtResource("9_j2spe")
 region = Rect2(2280, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_geu2f"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(0, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akugx"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(120, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65yqg"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(240, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dj86u"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(360, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fedo"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(480, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haqlu"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(600, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7glx"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(720, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cywr"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(840, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42qj3"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(960, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_481ae"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(1080, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ua8dh"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(1200, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l0dv"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(1320, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l0xe"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(1440, 0, 120, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loc7e"]
+atlas = ExtResource("12_xkvhl")
+region = Rect2(1560, 0, 120, 120)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0vix"]
 atlas = ExtResource("10_bqx4x")
@@ -229,46 +286,93 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 0.4,
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_geu2f")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_akugx")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_65yqg")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_dj86u")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_6fedo")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_haqlu")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_x7glx")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_4cywr")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_42qj3")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_481ae")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_ua8dh")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_2l0dv")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_3l0xe")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_loc7e")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_l0vix")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_oaxfb")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_334wv")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_g7mbi")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_82k8y")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_h3rxf")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_63noh")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_fc0se")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_nlruv")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_ojv1h")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_5813c")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_4jpop")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_j5lc6")
 }, {
-"duration": 0.4,
+"duration": 0.3,
 "texture": SubResource("AtlasTexture_1c5f0")
 }, {
 "duration": 0.4,
@@ -300,7 +404,6 @@ unique_name_in_owner = true
 [node name="MovementX" type="Node2D" parent="PlayerScripts/VectorLogicScripts/AxisXLogicScripts" unique_id=1049214331]
 unique_name_in_owner = true
 script = ExtResource("2_mlqre")
-base_speed = null
 
 [node name="CalculateSpeedX" type="Node2D" parent="PlayerScripts/VectorLogicScripts/AxisXLogicScripts" unique_id=1730846694]
 unique_name_in_owner = true
@@ -320,9 +423,19 @@ script = ExtResource("5_moj2l")
 movement_x = NodePath("../VectorLogicScripts/AxisXLogicScripts/MovementX")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="MovementSpriteLogic" type="Node" parent="PlayerScripts/SpriteLogicScript" unique_id=1973267901]
+[node name="MovementSpriteLogic" type="Node" parent="PlayerScripts" unique_id=1973267901]
 unique_name_in_owner = true
-script = ExtResource("6_nlhpy")
+script = ExtResource("7_xkvhl")
+speed_values = {
+0.0: &"idle",
+50.0: &"walk",
+100.0: &"run"
+}
+animation_names = {
+&"idle": &"idle",
+&"run": &"run",
+&"walk": &"walk"
+}
 
 [node name="KeypressLogicScript" type="Node" parent="PlayerScripts" unique_id=556705590]
 unique_name_in_owner = true
@@ -347,4 +460,4 @@ scale = Vector2(0.63, 0.63)
 sprite_frames = SubResource("SpriteFrames_moj2l")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.7315037
+frame_progress = 0.15014233

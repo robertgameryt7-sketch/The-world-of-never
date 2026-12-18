@@ -5,7 +5,7 @@ extends SpriteLogicScript
 func _ready() -> void:
 	super()
 	animations_cases = { 
-		AnimationsGroups.Groups.MOVEMENT_X: {
+		GlobalNodeGroups.Groups.MOVEMENT_SPRITE_LOGIC: {
 			"idle": movement_sprite_logic.switch_to_motion_animation,
 			"walk": movement_sprite_logic.switch_to_motion_animation,
 			"run": movement_sprite_logic.switch_to_motion_animation

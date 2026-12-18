@@ -9,18 +9,19 @@ var _callbacks_by_action: Dictionary[StringName, Callable] = {}
 
 func _ready() -> void:
 	actions = {
-		AnimationsGroups.Groups.MOVEMENT_X: {
+		GlobalNodeGroups.Groups.MOVEMENT_X: {
 			&"move_left": key_press_movement_x.perform_movement_value_on_the_x_axis,
 			&"move_right": key_press_movement_x.perform_movement_value_on_the_x_axis,
 			&"move_fast": key_press_movement_x.prepare_increased_speed
 			},
-		AnimationsGroups.Groups.MOVEMENT_Y: {
+		GlobalNodeGroups.Groups.MOVEMENT_Y: {
 			&"move_up": key_press_movement_y.perform_movement_value_on_the_y_axis, 
 		}
 	}
+	_construct_the_calls_for_each_callback()
 
-func construct_the_calls_for_each_callback() -> void:
-	for group: AnimationsGroups.Groups in actions:
+func _construct_the_calls_for_each_callback() -> void:
+	for group: GlobalNodeGroups.Groups in actions:
 		var group_actions: Dictionary = actions[group]
 		for action: String in group_actions:
 			_callbacks_by_action[action] = group_actions[actions]

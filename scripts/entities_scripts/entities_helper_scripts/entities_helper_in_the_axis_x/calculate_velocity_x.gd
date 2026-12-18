@@ -6,14 +6,26 @@ signal aplicate_new_velocity(new_velocity: float)
 const SPRINT_SOURCE: StringName = &"sprint"
 const SPRINT_MULTIPLIER: float = 2.0
 
-@export var script_call: Dictionary
+var script_call: Dictionary
 
 @export var base_speed: float = 50.00
 
 var _speed_modifiers: Dictionary[StringName, float] = {}
 
-#func _ready() -> void:
-	#key_press_movement_x.send_sprint_state.connect(set_sprinting)
+@export var speed_values: Dictionary
+
+func _ready() -> void:
+	_connect_all_signals()
+
+func _get_signal_connections() -> Dictionary:
+	return {}
+
+func _connect_all_signals() -> void:
+	var connections: Dictionary = _get_signal_connections()
+	for group: GlobalNodeGroups.Groups in connections:
+		var group_signals = connections[group]
+		for source_signal in group_signals:
+			source_signal.connect(group_signals[source_signal])
 
 func set_sprinting(is_sprinting: bool) -> void:
 	if is_sprinting:
@@ -34,3 +46,5 @@ func calculate_actual_velocity() -> float:
 	for multiplier: float in _speed_modifiers.values():
 		final_speed *= multiplier
 	return final_speed
+
+
